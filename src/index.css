@@ -38,7 +38,7 @@ All colors MUST be HSL.
     --input: 43 21% 87%;
     --ring: 28 95% 31%;
 
-    --radius: 0.5rem;
+    --radius: 0.25rem;
 
     --sidebar-background: 45 26% 93%;
 
@@ -106,5 +106,12 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Technical editorial signature: monospace display type with tight
+     tracking; system sans stays for body copy. */
+  h1, h2, h3, h4 {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+    letter-spacing: -0.01em;
   }
 }

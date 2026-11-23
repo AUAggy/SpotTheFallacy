@@ -115,7 +115,7 @@ const Index = () => {
           <Button
             variant="ghost"
             size="sm"
-            className="font-semibold"
+            className="font-semibold font-mono uppercase tracking-widest text-sm"
             onClick={() => setCurrentView("menu")}
           >
             <Brain className="h-5 w-5 mr-2 text-primary" />
@@ -129,7 +129,7 @@ const Index = () => {
               onClick={() => setCurrentView(currentView === "stats" ? "menu" : "stats")}
             >
               <BarChart3 className="h-4 w-4 mr-2" />
-              <span className="hidden sm:inline">Stats</span>
+              <span className="hidden sm:inline uppercase tracking-widest text-xs">Stats</span>
             </Button>
             <Button
               variant={currentView === "settings" ? "secondary" : "ghost"}
@@ -137,7 +137,7 @@ const Index = () => {
               onClick={() => setCurrentView(currentView === "settings" ? "menu" : "settings")}
             >
               <Settings className="h-4 w-4 mr-2" />
-              <span className="hidden sm:inline">Settings</span>
+              <span className="hidden sm:inline uppercase tracking-widest text-xs">Settings</span>
             </Button>
             <Button
               variant="ghost"

@@ -273,13 +273,13 @@ export function TrainingSession({
       {/* Header */}
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-10">
         <div className="container flex items-center justify-between h-14 px-4">
-          <Button variant="ghost" size="sm" onClick={handleExit}>
+          <Button variant="ghost" size="sm" onClick={handleExit} className="uppercase tracking-widest text-xs">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Exit
           </Button>
 
           <div className="flex items-center gap-4">
-            <span className="text-sm text-muted-foreground">
+            <span className="text-sm text-muted-foreground font-mono">
               {progressInfo.current} / {progressInfo.total}
             </span>
             <div className="w-32 md:w-48">
