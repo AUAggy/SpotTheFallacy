@@ -1061,6 +1061,18 @@ const confusionPairs: Record<string, string[]> = {
 ],
 };
 
+// A key's hypernym is a defensible answer for any of its scenarios, so it must
+// never be served as a distractor. One-directional on purpose: the hyponym may
+// still appear when the key is the hypernym (forced-choice specificity drill).
+// Consumers: Phase 2 generator exclusion and contentPolicy.test.ts (T1).
+export const HYPONYM_OF: Record<string, string> = {
+  "Tu Quoque": "Ad Hominem",
+  "Argument from Motive": "Ad Hominem",
+  "Guilt by Association": "Ad Hominem",
+  "Appeal to AI Authority": "Appeal to Authority",
+  "Manufactured Consensus": "Appeal to Popularity",
+};
+
 // Colloquial and historical alternate names so recognition transfers both ways
 
 // Context detection based on question content
