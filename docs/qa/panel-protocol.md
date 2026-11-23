@@ -10,7 +10,7 @@ How to run a blind review round. A round measures the corpus against independent
 4. **Panes.** One pane per reviewer on `deepseek/deepseek-v4-flash:high`: `pi -p --model deepseek/deepseek-v4-flash:high 'Read .critic/qa/<round>/brief-<R>.md and follow it exactly'`. Wait on the `ROUND-COMPLETE` marker via `herdr pane wait-output`. Copy only `labels-<r>.json` and `catalog-<r>.json` back (not batch intermediates: they match the scorer glob).
 5. **Score.** `python3 scripts/qa_score.py <round>`. Validation is loud (truncated or malformed files abort); the report gives panel-vs-key, pairwise, Fleiss' kappa, and the pre-registered triage: majority-against-key = defect; three-way split = ambiguity; single dissent = note.
 6. **Adjudicate.** Defects and ambiguities get verdicts: fix stem / swap distractors / quarantine / uphold key / uphold key + distinguisher note. Fixes land as data changes with the full gate suite; then a confirmation round runs with a fresh seed.
-7. **Record.** Commit a one-page report to `docs/qa/round-<N>.md` (kappa trajectory, triage counts, disposition). Raw artifacts stay in `.critic/qa/` (local).
+7. **Record.** Update `docs/qa/certification.md` with the round's numbers and disposition. Raw artifacts stay in `.critic/qa/` (local).
 
 ## Registered targets (from Round 0, 2025-11-23)
 
