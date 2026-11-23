@@ -12,7 +12,7 @@
   },
   {
     "fallacy_name": "Ad Hominem",
-    "question": "On a tech forum, a user posts a well-researched critique of a new smartphone. Another user replies, 'You're probably just an angry fan of the rival brand.' This is an example of...",
+    "question": "On a tech forum, a user posts a well-researched critique of a new smartphone. Another user replies, 'Nobody should listen to a whiner like you.' This is an example of...",
     "options": [
       "Ad Hominem",
       "Slippery Slope",
@@ -320,7 +320,7 @@
   },
   {
     "fallacy_name": "Appeal to Probability",
-    "question": "A person buys a lottery ticket every week, thinking, 'Sooner or later, my numbers are bound to come up.' This is an...",
+    "question": "A commuter refuses to take the train because 'a crash could happen any day, so one will definitely happen to me.' This is an example of...",
     "options": [
       "Appeal to Popularity",
       "Ad Hominem",
@@ -518,7 +518,7 @@
   },
   {
     "fallacy_name": "Texas Sharpshooter",
-    "question": "A conspiracy theorist points to a few seemingly related events and claims they are part of a massive, coordinated plot, while ignoring all the evidence that contradicts their theory. This is an example of...",
+    "question": "A dart player throws twenty darts at a wall, draws a circle around the five closest together, and announces he was aiming at that spot all along. This is an example of...",
     "options": [
       "Argument from Motive",
       "Ad Hominem",
@@ -804,7 +804,7 @@
   },
   {
     "fallacy_name": "Nirvana Fallacy",
-    "question": "A person decides not to start exercising because they 'can't afford a gym membership,' ignoring the fact that there are many free ways to exercise. This is...",
+    "question": "A runner dismisses her new training plan because it 'only' gets her 80 percent of the way to her goal, and nothing short of perfect counts. This is...",
     "options": [
       "Red Herring",
       "Nirvana Fallacy",
@@ -892,7 +892,7 @@
   },
   {
     "fallacy_name": "Definist Fallacy",
-    "question": "Someone argues, 'A true patriot would never question the government.' This is an example of...",
+    "question": "A pundit opens the debate: 'By patriotism I mean never questioning your government, so every critic is, by definition, unpatriotic.' This is an example of...",
     "options": [
       "Definist Fallacy",
       "Red Herring",
@@ -1167,7 +1167,7 @@
   },
   {
     "fallacy_name": "Argument to Moderation",
-    "question": "One friend says a movie ends happily, another says it ends tragically. A third, who hasn't watched it, says, 'It must end both ways at once.' This is an example of...",
+    "question": "Two fans argue over whether the movie's ending is happy or tragic. A critic who has not seen it says, 'It was probably half happy, half tragic.' This is an example of...",
     "options": [
       "Argument to Moderation",
       "False Dilemma",
@@ -1189,7 +1189,7 @@
   },
   {
     "fallacy_name": "Post Hoc",
-    "question": "A soccer player scores right after switching to orange laces, then refuses to play without them, insisting the laces score the goals. This is an example of...",
+    "question": "A soccer player switched to orange laces last month and his scoring improved right away. He announces, 'The laces made the difference.' This is an example of...",
     "options": [
       "Post Hoc",
       "Overgeneralization",
@@ -1211,7 +1211,7 @@
   },
   {
     "fallacy_name": "Post Hoc",
-    "question": "The school installed new clocks on Monday and test scores rose on Friday. The principal announces, 'The clocks clearly raised our scores,' ignoring the new tutoring program. This is an example of...",
+    "question": "The school installed new clocks on Monday and test scores rose on Friday. The principal announces, 'The clocks clearly raised our scores.' This is an example of...",
     "options": [
       "Post Hoc",
       "Cherry Picking",
