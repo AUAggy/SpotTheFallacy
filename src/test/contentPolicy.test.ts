@@ -78,23 +78,19 @@ describe("content policy: cross-entry example uniqueness (T2)", () => {
   const ALLOWED_MIRROR_PAIRS = new Set([
     "Fallacy of Composition|Fallacy of Division",
   ]);
-  // Must stay flagged by the threshold above (currently 0.67).
-  const KNOWN_DUPLICATES: Array<[string, string]> = [
-    ["Magical Thinking", "Post Hoc"],
-  ];
+  // Calibration canary: these two strings were a real duplicate pair in the
+  // corpus (Magical Thinking ex2 vs Post Hoc ex1, measured 0.67) until the
+  // Phase 1 rewrite. They pin the threshold from below so it can drift neither
+  // loose enough to miss such pairs nor tight enough to flag mirror pairs.
+  const CANARY_A = "I wore my lucky socks, and my team won. My socks made them win.";
+  const CANARY_B = "I wore these socks and we won the game, so the socks made us win.";
 
-  it("calibration fixture: known duplicate example pairs exceed the threshold", () => {
-    for (const [a, b] of KNOWN_DUPLICATES) {
-      const best = Math.max(
-        ...fallacies.find(f => f.name === a)!.examples.flatMap(ea =>
-          fallacies.find(f => f.name === b)!.examples.map(eb => similarity(ea, eb)),
-        ),
-      );
-      expect(best, `${a} <-> ${b}`).toBeGreaterThanOrEqual(THRESHOLD);
-    }
+  it("calibration canary: a known duplicate example pair exceeds the threshold", () => {
+    expect(similarity(CANARY_A, CANARY_B)).toBeGreaterThanOrEqual(THRESHOLD);
+    expect(similarity(CANARY_A, CANARY_B)).toBeLessThan(THRESHOLD + 0.05);
   });
 
-  it.fails("no two entries share a near-duplicate example [fix: phase-1]", () => {
+  it("no two entries share a near-duplicate example", () => {
     const duplicates: string[] = [];
     for (let i = 0; i < fallacies.length; i++) {
       for (let j = i + 1; j < fallacies.length; j++) {
