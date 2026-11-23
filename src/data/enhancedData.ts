@@ -1049,7 +1049,9 @@ const confusionPairs: Record<string, string[]> = {
 ],
   "Appeal to AI Authority": [
     "Appeal to Authority",
-    "Appeal to Novelty"
+    "Appeal to Novelty",
+    "Appeal to Popularity",
+    "Manufactured Consensus"
 ],
   "Manufactured Consensus": [
     "Appeal to Popularity",
@@ -1059,6 +1061,138 @@ const confusionPairs: Record<string, string[]> = {
     "Fallacy of Composition",
     "Overgeneralization"
 ],
+};
+
+// Distinguisher sentences for confusion pairs that can be served as
+// distractors. Each note must name the partner fallacy verbatim (the copy
+// gate asserts it) and stay plain: these are teaching copy, not zingers.
+// Unservable pairs (the key's own hypernym) are deliberately absent.
+const confusionNotes: Record<string, Record<string, string>> = {
+  "Ad Hominem": {
+    "Tu Quoque": "Tu Quoque needs a hypocrisy charge: you do it too. Here nobody's inconsistency is cited; the person is just attacked.",
+    "Argument from Motive": "Argument from Motive needs a claimed motive: he profits from this. Here no motive is offered; the attack lands on the person directly.",
+    "Guilt by Association": "Guilt by Association rejects someone through their company; this attack stands alone and names no associates.",
+  },
+  "Straw Man": {
+    "Red Herring": "Red Herring changes the subject entirely; a Straw Man stays on topic but swaps the argument for a distortion.",
+    "Ad Hominem": "Ad Hominem attacks the person; a Straw Man attacks a distorted version of their argument, not their character.",
+  },
+  "No True Scotsman": {
+    "Definist Fallacy": "Definist Fallacy rigs a definition up front; No True Scotsman redefines only after a counterexample appears, to rescue the claim.",
+    "Moving the Goalposts": "Moving the Goalposts raises demands after they are met; No True Scotsman rewrites group membership to eject a counterexample.",
+  },
+  "Tu Quoque": {
+    "Red Herring": "Red Herring diverts to any new topic; Tu Quoque stays on the critic and answers with their own hypocrisy.",
+  },
+  "Red Herring": {
+    "Straw Man": "Straw Man twists the original claim and attacks the twist; Red Herring abandons the claim for a different subject.",
+    "Tu Quoque": "Tu Quoque fires back at the critic's behavior; Red Herring drags in an unrelated topic, not the critic's hypocrisy.",
+  },
+  "Appeal to Nature": {
+    "Appeal to Tradition": "Appeal to Tradition leans on age and custom; Appeal to Nature leans on naturalness, however new the thing is.",
+    "Appeal to Emotion": "Appeal to Emotion treats a feeling as evidence; Appeal to Nature treats naturalness as evidence.",
+  },
+  "Appeal to Authority": {
+    "Appeal to Popularity": "Appeal to Popularity trusts numbers of fans; Appeal to Authority trusts one expert's say-so, relevant or not.",
+    "Argument from Motive": "Argument from Motive questions why someone speaks; Appeal to Authority treats what an expert says as proof.",
+    "Appeal to AI Authority": "Appeal to AI Authority treats a tool's output as proof; Appeal to Authority cites a human expert. This scenario names a person, not a model.",
+  },
+  "Appeal to Probability": {
+    "Gambler's Fallacy": "Gambler's Fallacy lets past flips change the odds; Appeal to Probability turns could into will with no history involved.",
+    "Magical Thinking": "Magical Thinking credits a wish or ritual; Appeal to Probability treats a real chance as a certainty.",
+    "Slippery Slope": "Slippery Slope chains steps toward disaster; Appeal to Probability stops at one event declared inevitable.",
+  },
+  "Appeal to Tradition": {
+    "Appeal to Nature": "Appeal to Nature praises what is natural; Appeal to Tradition praises what is old, natural or not.",
+    "Appeal to Popularity": "Appeal to Popularity counts current fans; Appeal to Tradition counts years of repetition.",
+  },
+  "Appeal to Popularity": {
+    "Appeal to Authority": "Appeal to Authority leans on one expert; Appeal to Popularity leans on the crowd.",
+    "Appeal to Tradition": "Appeal to Tradition cites the past; Appeal to Popularity cites the present crowd.",
+    "Manufactured Consensus": "Manufactured Consensus fakes the crowd with bots or paid posts; Appeal to Popularity assumes a crowd that is real.",
+  },
+  "Cherry Picking": {
+    "Texas Sharpshooter": "Cherry Picking picks only the evidence that fits and hides the rest; Texas Sharpshooter goes further, drawing a pattern around wherever the hits happened to land.",
+    "Overgeneralization": "Overgeneralization stretches a few cases into a rule about all; Cherry Picking curates which cases get shown.",
+  },
+  "Gambler's Fallacy": {
+    "Appeal to Probability": "Appeal to Probability treats possible as certain; Gambler's Fallacy treats past outcomes as changing the odds.",
+    "Texas Sharpshooter": "Texas Sharpshooter finds patterns in noise; Gambler's Fallacy misreads streaks in independent events.",
+  },
+  "Texas Sharpshooter": {
+    "Cherry Picking": "Cherry Picking hides unfavorable data; Texas Sharpshooter invents a pattern by drawing the boundary after the fact.",
+    "Gambler's Fallacy": "Gambler's Fallacy expects a change after a streak; Texas Sharpshooter spots a cluster and names it destiny.",
+  },
+  "Appeal to Emotion": {
+    "Appeal to Fear": "Appeal to Fear scares with a consequence: do this or else; Appeal to Emotion treats any feeling as the evidence.",
+    "Appeal to Nature": "Appeal to Nature cites naturalness; Appeal to Emotion cites how the claim feels.",
+  },
+  "False Dilemma": {
+    "Nirvana Fallacy": "Nirvana Fallacy rejects an option for being imperfect; False Dilemma pretends only two options exist at all.",
+    "Appeal to Probability": "Appeal to Probability treats an event as certain; False Dilemma treats a choice set as closed.",
+  },
+  "Sunk-Cost Fallacy": {
+    "Appeal to Tradition": "Appeal to Tradition values what is old; Sunk-Cost Fallacy values what is already spent.",
+    "Nirvana Fallacy": "Nirvana Fallacy rejects options for imperfection; Sunk-Cost Fallacy clings to an investment already made.",
+  },
+  "Nirvana Fallacy": {
+    "False Dilemma": "False Dilemma claims only two choices exist; Nirvana Fallacy rejects an actual choice because it falls short of perfect.",
+    "Sunk-Cost Fallacy": "Sunk-Cost Fallacy honors past investment; Nirvana Fallacy demands perfection no option can offer.",
+  },
+  "Denying the Antecedent": {
+    "Affirming the Consequent": "Affirming the Consequent starts from Q and claims P; Denying the Antecedent starts from not P and cancels Q. Mirror errors on the same rule.",
+    "Non Sequitur": "Non Sequitur has no discernible form; Denying the Antecedent is a precise broken form: if P then Q, not P, so not Q.",
+  },
+  "Definist Fallacy": {
+    "No True Scotsman": "No True Scotsman redefines after a counterexample; Definist Fallacy rigs the definition before anyone can reply.",
+    "Begging the Question": "Begging the Question assumes its conclusion as a premise; Definist Fallacy builds the conclusion into a definition.",
+  },
+  "Affirming the Consequent": {
+    "Denying the Antecedent": "Denying the Antecedent infers not-Q from not-P; Affirming the Consequent infers P from Q. Mirror errors.",
+    "Non Sequitur": "Non Sequitur is a leap with no form; Affirming the Consequent is a clean form misapplied: if P then Q, Q, so P.",
+  },
+  "Slippery Slope": {
+    "Appeal to Probability": "Appeal to Probability declares one event certain; Slippery Slope chains many unproven steps to a disaster.",
+    "Post Hoc": "Post Hoc reads cause into what already happened; Slippery Slope predicts a chain that has not happened.",
+    "Appeal to Fear": "Appeal to Fear presses one threat: agree or suffer; Slippery Slope claims a chain of consequences, each link unproven.",
+  },
+  "Appeal to Fear": {
+    "Appeal to Emotion": "Appeal to Emotion treats a feeling as truth; Appeal to Fear pressures with a threat: agree or else.",
+    "Manufactured Consensus": "Manufactured Consensus fakes agreement; Appeal to Fear skips agreement and threatens instead.",
+  },
+  "Argument to Moderation": {
+    "False Dilemma": "False Dilemma claims only two options exist; Argument to Moderation sees the options and just splits the difference.",
+    "Nirvana Fallacy": "Nirvana Fallacy rejects the imperfect; Argument to Moderation crowns the midpoint, imperfect or not.",
+  },
+  "Post Hoc": {
+    "Magical Thinking": "Magical Thinking credits a wish or ritual; Post Hoc reads cause from nothing but the order of events.",
+    "Texas Sharpshooter": "Texas Sharpshooter clusters data after the fact; Post Hoc needs only a sequence: A happened, then B.",
+    "Slippery Slope": "Slippery Slope predicts future steps; Post Hoc looks backward and names an earlier event the cause.",
+  },
+  "Loaded Question": {
+    "Begging the Question": "Begging the Question argues in a circle; Loaded Question hides the assumption inside a question you must answer.",
+    "Straw Man": "Straw Man distorts a stated position; Loaded Question never lets the position get stated.",
+  },
+  "Guilt by Association": {
+    "Argument from Motive": "Argument from Motive questions why someone acts; Guilt by Association questions who they stand near.",
+    "Scapegoat": "Scapegoat assigns blame for an event; Guilt by Association taints a person or idea through their company.",
+  },
+  "Motte-and-Bailey": {
+    "Equivocation": "Equivocation slides between two meanings of one word; Motte-and-Bailey swaps a bold claim for a safer one under pressure.",
+    "Moving the Goalposts": "Moving the Goalposts keeps demanding more proof; Motte-and-Bailey quietly swaps which claim is on the table.",
+  },
+  "Appeal to AI Authority": {
+    "Appeal to Novelty": "Appeal to Novelty trusts the new; Appeal to AI Authority trusts a tool's output, whatever its age.",
+    "Appeal to Popularity": "Appeal to Popularity trusts the crowd; Appeal to AI Authority trusts one tool's output.",
+    "Manufactured Consensus": "Manufactured Consensus fakes a crowd; Appeal to AI Authority cites a single tool as its expert.",
+  },
+  "Manufactured Consensus": {
+    "Appeal to Fear": "Appeal to Fear threatens; Manufactured Consensus fabricates the appearance of agreement itself.",
+  },
+  "Fallacy of Division": {
+    "Fallacy of Composition": "Fallacy of Composition lifts part traits onto the whole; Fallacy of Division drops whole traits onto each part. Opposite directions.",
+    "Overgeneralization": "Overgeneralization jumps from a small sample to a sweeping claim; Fallacy of Division starts from the whole group's trait and pastes it onto each member. Sampling error versus structure error.",
+  },
 };
 
 // A key's hypernym is a defensible answer for any of its scenarios, so it must
@@ -1180,7 +1314,10 @@ function generateOptionExplanations(
     if (option === question.correct_answer) {
       explanations[option] = `Correct. This argument is ${option}: ${description}`;
     } else if (fallacy) {
-      explanations[option] = `${option} works differently: ${description} That pattern does not match this argument.`;
+      const note = confusionNotes[question.correct_answer]?.[option];
+      explanations[option] = note
+        ? note
+        : `${option} works differently: ${description} That pattern does not match this argument.`;
     } else {
       explanations[option] = "Not this one. Check how the argument supports its claim.";
     }
@@ -1288,14 +1425,17 @@ export function enhanceQuestions(questions: QuizQuestion[], fallacies: EnhancedF
     const correct = question.correct_answer;
     const correctFallacy = byName.get(correct);
     const confused = correctFallacy?.confusedWith ?? [];
+    // The key's hypernym is never a distractor: picking the general term for a
+    // specific mechanism is a defensible answer, not a wrong one.
+    const hypernym = HYPONYM_OF[correct];
 
     // Curated distractors: confusable fallacies first, then the same
     // category, so every wrong answer teaches a real distinction.
     const pool: string[] = [
-      ...confused.filter(n => byName.has(n) && n !== correct),
+      ...confused.filter(n => byName.has(n) && n !== correct && n !== hypernym),
       ...fallacies.filter(f => f.category === correctFallacy?.category && f.name !== correct).map(f => f.name),
       ...fallacies.map(f => f.name),
-    ];
+    ].filter(n => n !== hypernym);
     const chosen = new Set<string>([correct]);
     const distractors: string[] = [];
     for (const candidate of pool) {
@@ -1310,7 +1450,7 @@ export function enhanceQuestions(questions: QuizQuestion[], fallacies: EnhancedF
       options,
       correct_answer: correct,
       id: `q_${question.fallacy_name.replace(/\s+/g, '_').toLowerCase()}_${index}`,
-      difficulty: assessDifficulty(question),
+      difficulty: assessDifficulty({ ...question, options }),
       contexts: detectContexts(question.question),
       validVersion: generateValidVersion(byName.get(correct) || fallacies[0]),
       optionExplanations: generateOptionExplanations(

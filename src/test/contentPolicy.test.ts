@@ -61,7 +61,7 @@ const fallacies = fallaciesData as Fallacy[];
 const questions = questionsData as QuizQuestion[];
 
 describe("content policy: hypernym distractors (T1)", () => {
-  it.fails("no question serves its own hypernym as a wrong option [fix: phase-2]", () => {
+  it("no question serves its own hypernym as a wrong option", () => {
     const violations = enhancedQuestions
       .filter(q => {
         const hypernym = HYPONYM_OF[q.correct_answer];
@@ -185,5 +185,24 @@ describe("content policy: generator determinism (T5)", () => {
     for (const q of runA) {
       expect([...q.options].sort(), q.id).toEqual(byId.get(q.id));
     }
+  });
+});
+
+describe("content policy: distinguisher note coverage (T6)", () => {
+  it("every served confusion-pair distractor gets a note, not boilerplate", () => {
+    const byName = new Map(enhancedFallacies.map(f => [f.name, f]));
+    const missing: string[] = [];
+    for (const q of enhancedQuestions) {
+      const confused = byName.get(q.correct_answer)?.confusedWith ?? [];
+      for (const opt of q.options) {
+        if (opt === q.correct_answer || !confused.includes(opt)) continue;
+        const exp = q.optionExplanations[opt];
+        const boilerplate = `${opt} works differently:`;
+        if (!exp || exp.startsWith(boilerplate)) {
+          missing.push(`${q.id}: ${opt} explanation is boilerplate`);
+        }
+      }
+    }
+    expect(missing).toEqual([]);
   });
 });
