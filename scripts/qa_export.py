@@ -42,13 +42,15 @@ def extract_record(name: str, valtype: str) -> dict:
     return result
 
 
-def served_options(fallacies: list, questions: list, cat: dict, conf: dict) -> list:
+def served_options(fallacies: list, questions: list, cat: dict, conf: dict, hyp: dict) -> list:
     order = [f["name"] for f in fallacies]
     out = []
     for q in questions:
         correct = q["correct_answer"]
-        confused = [c for c in conf.get(correct, []) if c in order and c != correct]
+        h = hyp.get(correct)
+        confused = [c for c in conf.get(correct, []) if c in order and c != correct and c != h]
         pool = confused + [n for n in order if cat.get(n) == cat.get(correct) and n != correct] + order
+        pool = [n for n in pool if n != h]
         chosen, distractors = {correct}, []
         for cand in pool:
             if len(chosen) > 3:
@@ -61,16 +63,16 @@ def served_options(fallacies: list, questions: list, cat: dict, conf: dict) -> l
     return out
 
 
-def assess_difficulty(q: dict) -> int:
+def assess_difficulty(q: dict, opts: list) -> int:
     words = q["question"].lower().split()
     people = len(re.findall(r"person [a-z]:|senator [a-z]:", q["question"], re.I)) > 1
     nuanced = len(words) > 50
-    similar = len([o for o in q["options"] if "Appeal" in o or "Fallacy" in o]) > 2
+    similar = len([o for o in opts if "Appeal" in o or "Fallacy" in o]) > 2
     score = sum([people, nuanced, similar, len(words) > 40])
     return 3 if score >= 3 else (2 if score >= 1 else 1)
 
 
-def verify(fallacies, questions, cat, conf, options) -> None:
+def verify(fallacies, questions, cat, conf, options, hyp) -> None:
     checks = []
 
     def check(name, cond, detail=""):
@@ -81,15 +83,19 @@ def verify(fallacies, questions, cat, conf, options) -> None:
     check("43 fallacies", len(fallacies) == 43, str(len(fallacies)))
     check("43 categories", len(cat) == 43, str(len(cat)))
     edges = sum(len(v) for v in conf.values())
-    check("67 directed confusion edges", edges == 67, str(edges))
-    diff = sum(1 for q, d in zip(questions, options)
-               if (set(q["options"]) - {q["correct_answer"]}) != set(d))
-    check("128/129 served options differ from raw JSON", diff == 128, str(diff))
+    check("69 directed confusion edges", edges == 69, str(edges))
+    check("raw questions carry no options arrays", all("options" not in q for q in questions))
+    viol = sum(1 for q, d in zip(questions, options) if hyp.get(q["correct_answer"]) in d)
+    check("0 hypernym violations in served options", viol == 0, str(viol))
+    served_edges = sum(1 for q, d in zip(questions, options)
+                       for o in d if o in conf.get(q["correct_answer"], []))
+    check("195 served confusion-edge instances", served_edges == 195, str(served_edges))
     check("129 questions", len(questions) == 129, str(len(questions)))
     dist = {}
-    for q in questions:
-        dist[assess_difficulty(q)] = dist.get(assess_difficulty(q), 0) + 1
-    check("difficulty distribution 103x1/26x2", dist == {1: 103, 2: 26}, str(dist))
+    for q, d in zip(questions, options):
+        v = assess_difficulty(q, [q["correct_answer"], *d])
+        dist[v] = dist.get(v, 0) + 1
+    check("difficulty distribution 70x1/59x2 (post options-array removal)", dist == {1: 70, 2: 59}, str(dist))
     if not all(checks):
         sys.exit("FAIL export replication no longer matches enhancedData.ts; update this script first")
     print("verify: all drift checks passed")
@@ -109,9 +115,9 @@ def main() -> None:
     templates = extract_record("validVersionTemplates", "string")
     hyponyms = extract_record("HYPONYM_OF", "string")
 
-    options = served_options(fallacies, questions, cat, conf)
+    options = served_options(fallacies, questions, cat, conf, hyponyms)
     if args.verify:
-        verify(fallacies, questions, cat, conf, options)
+        verify(fallacies, questions, cat, conf, options, hyponyms)
 
     rng = random.Random(args.seed)
     out = ROOT / ".critic" / "qa" / args.round
@@ -144,7 +150,7 @@ def main() -> None:
         opts = [q["correct_answer"], *options[qi]]
         rng.shuffle(opts)
         items.append({"id": qid, "stem": q["question"], "options": opts,
-                      "difficulty": assess_difficulty(q)})
+                      "difficulty": assess_difficulty(q, opts)})
         key[qid] = {"fallacy": q["fallacy_name"], "answer": q["correct_answer"],
                     "entry": entry_ids[q["fallacy_name"]]}
 
