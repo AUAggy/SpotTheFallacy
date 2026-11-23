@@ -30,7 +30,7 @@ FRESH = {
     "isFirstTime": False,
 }
 
-def run(vp_name, width, height, dsf, tablet=False):
+def run(vp_name, width, height, dsf, out):
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         ctx = b.new_context(viewport={"width": width, "height": height},
@@ -65,17 +65,14 @@ def run(vp_name, width, height, dsf, tablet=False):
             page.get_by_role("button", name="Continue").click()
             page.wait_for_timeout(250)
 
-        if tablet:
-            # land on the rich feedback panel for the screenshot
-            qtext = page.locator("main h3").first.inner_text()
-            t = tmap[qtext]
-            page.locator("button", has_text=t["correct"]).first.click()
-            page.wait_for_selector("text=Continue", timeout=5000)
-            page.screenshot(path=str(OUT / "tablet-feedback.png"), full_page=True)
-        else:
-            page.screenshot(path=str(OUT / "mobile-question.png"))
+        # land on the rich feedback panel for the screenshot
+        qtext = page.locator("main h3").first.inner_text()
+        t = tmap[qtext]
+        page.locator("button", has_text=t["correct"]).first.click()
+        page.wait_for_selector("text=Continue", timeout=5000)
+        page.screenshot(path=str(OUT / out), full_page=True)
         print(f"captured {vp_name}")
         b.close()
 
-run("mobile-portrait", 390, 844, 2, tablet=False)
-run("tablet", 820, 1180, 2, tablet=True)
+run("mobile-portrait", 390, 844, 2, "mobile-feedback.png")
+run("tablet", 820, 1180, 2, "tablet-feedback.png")

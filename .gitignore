@@ -37,3 +37,6 @@ AGENTS.md
 
 # Local dependency audit notes
 DEPENDENCY-AUDIT.md
+
+# Playwright MCP session artifacts
+.playwright-mcp/
