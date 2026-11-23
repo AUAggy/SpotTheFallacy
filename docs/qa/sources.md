@@ -21,3 +21,7 @@ Deliberately retained canonical material, with source notes:
 - All zingers, structure diagrams, key-term lists, and valid versions are in-house (generated for this app, see `src/data/enhancedData.ts`).
 
 No other entry description or example was found to match reference sources on manual sweep; remaining definitions are in-house phrasing of standard definitions.
+
+## Round: Phase 2/3 additions
+
+The 65 distinguisher notes, 10 valid-version templates, and all Phase 3 replacement stems and wording are in-house copy written for this remediation; no reference text was consulted verbatim. The Equivocation Q1 "draw a crowd" stem and Fallacy of Division/Composition replacement stems are original constructions.
