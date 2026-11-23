@@ -1294,6 +1294,16 @@ function generateValidVersion(fallacy: Fallacy): string {
     "Continuum Fallacy": "A valid argument accepts practical boundaries. For example: 'No exact line marks baldness, yet a head with zero hairs is bald.'",
     "Fallacy of Composition": "A valid argument tests the whole on its own terms. For example: 'Every runner is fast, but the relay still needs practice to win.'",
     "Definist Fallacy": "A valid definition is fair to both sides before the debate starts. For example: 'We define income the standard way, then argue the policy on those numbers.'",
+    "Slippery Slope": "A valid slope shows each link: 'The fee cuts attendance; lower attendance shrinks the budget; the trimmed budget ends the program. Each step is documented below.'",
+    "Appeal to Fear": "A valid warning pairs the scare with evidence: 'Burglaries rose on our street this quarter; here is the report, and here is what the lock actually prevents.'",
+    "Argument to Moderation": "A valid middle needs its own evidence: 'Both estimates overshoot; the third audit put it at 8 percent, and here is its method.'",
+    "Post Hoc": "A valid cause needs more than order: 'Scores moved only in the tutored cohort, not the untreated one; here is the comparison.'",
+    "Loaded Question": "A valid question separates the asking from the assuming: 'Did you file the report? Separately: if it is missing, here is what happens next.'",
+    "Guilt by Association": "A valid rejection weighs the idea itself: 'Set aside who funds it; the study's sample and methods stand or fall on their own.'",
+    "Motte-and-Bailey": "A valid claim does not shrink: 'My method raised practice scores 20 percent; here is the study, and the claim stands as stated.'",
+    "Appeal to AI Authority": "A valid use checks the tool: 'The model's answer matched three primary sources; here they are, so you do not have to trust the model.'",
+    "Manufactured Consensus": "A valid consensus can be audited: 'The reviews come from 4,000 verified buyers over eight months; here is the verification report.'",
+    "Fallacy of Division": "A valid version checks the member itself: 'The team wins as a unit; the substitute's own stats say he is still learning.'",
   };
 
   return validVersionTemplates[fallacy.name] ||
@@ -1344,6 +1354,8 @@ const aliasMap: Record<string, string[]> = {
   "Appeal to Popularity": ["Bandwagon Fallacy", "Appeal to the People"],
   "Appeal to Ignorance": ["Proof of Non-existence", "Argument from Ignorance"],
   "Begging the Question": ["Circular Reasoning"],
+  "Overgeneralization": ["Hasty Generalization"],
+  "Loaded Question": ["Complex Question"],
 
 };
 

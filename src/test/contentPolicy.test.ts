@@ -113,37 +113,21 @@ describe("content policy: cross-entry example uniqueness (T2)", () => {
 describe("content policy: entry examples must not give away quiz stems (T2b)", () => {
   const SAME_FALLACY_THRESHOLD = 0.52;
   const CROSS_LABEL_THRESHOLD = 0.55;
-  // (fallacy whose example, quiz stem index) pairs that must stay flagged.
-  const KNOWN_GIVEAWAYS: Array<{ fallacy: string; stem: number; cross: boolean }> = [
-    { fallacy: "Fallacy of Division", stem: 126, cross: false },
-    { fallacy: "Fallacy of Division", stem: 128, cross: false },
-    { fallacy: "Denying the Antecedent", stem: 78, cross: false },
-    { fallacy: "Affirming the Consequent", stem: 85, cross: false },
-    { fallacy: "Fallacy of Composition", stem: 97, cross: false },
-    { fallacy: "Appeal to Ignorance", stem: 66, cross: false },
-    { fallacy: "Motte-and-Bailey", stem: 117, cross: false },
-    { fallacy: "Equivocation", stem: 90, cross: false },
-    { fallacy: "Denying the Antecedent", stem: 84, cross: true },
-    { fallacy: "Denying the Antecedent", stem: 85, cross: true },
-    { fallacy: "Appeal to Authority", stem: 38, cross: true },
-  ];
+  // Calibration canaries: real corpus pairs before the Phase 3 decoupling
+  // (Fallacy of Division ex1 vs its Q1 stem, measured 0.74; Denying the
+  // Antecedent ex2 vs Affirming the Consequent Q1 stem, measured 0.56).
+  // They pin both thresholds from above.
+  const CANARY_SAME_EXAMPLE = "The airplane weighs 400 tons, so every bolt must weigh 400 tons.";
+  const CANARY_SAME_STEM = "'This airplane weighs 400 tons, so every single bolt in it must weigh 400 tons too.' This is an example of...";
+  const CANARY_CROSS_EXAMPLE = "If it's raining, the ground is wet. It's not raining, so the ground must be dry.";
+  const CANARY_CROSS_STEM = "If it is raining, then the ground is wet. The ground is wet. Therefore, it is raining. This is an example of...";
 
-  const bestExampleMatch = (fallacyName: string, stemIndex: number) =>
-    Math.max(
-      ...fallacies.find(f => f.name === fallacyName)!.examples.map(ex =>
-        similarity(ex, questions[stemIndex].question),
-      ),
-    );
-
-  it("calibration fixture: known example-to-stem giveaways exceed the threshold", () => {
-    for (const k of KNOWN_GIVEAWAYS) {
-      const r = bestExampleMatch(k.fallacy, k.stem);
-      const threshold = k.cross ? CROSS_LABEL_THRESHOLD : SAME_FALLACY_THRESHOLD;
-      expect(r, `${k.fallacy} ex <-> stem ${k.stem}`).toBeGreaterThanOrEqual(threshold);
-    }
+  it("calibration canaries: retired real giveaways still exceed their thresholds", () => {
+    expect(similarity(CANARY_SAME_EXAMPLE, CANARY_SAME_STEM)).toBeGreaterThanOrEqual(SAME_FALLACY_THRESHOLD);
+    expect(similarity(CANARY_CROSS_EXAMPLE, CANARY_CROSS_STEM)).toBeGreaterThanOrEqual(CROSS_LABEL_THRESHOLD);
   });
 
-  it.fails("no entry example near-duplicates a quiz stem [fix: phase-3]", () => {
+  it("no entry example near-duplicates a quiz stem", () => {
     const giveaways: string[] = [];
     for (const f of fallacies) {
       for (const ex of f.examples) {
@@ -162,7 +146,7 @@ describe("content policy: entry examples must not give away quiz stems (T2b)", (
 });
 
 describe("content policy: valid versions (T3)", () => {
-  it.fails("no fallacy ships the generic valid-version fallback [fix: phase-3]", () => {
+  it("no fallacy ships the generic valid-version fallback", () => {
     const fallbackFor = (name: string) =>
       `A valid argument would provide relevant evidence and sound reasoning rather than relying on ${name.toLowerCase()}.`;
     const generic = enhancedFallacies

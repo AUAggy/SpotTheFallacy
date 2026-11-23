@@ -161,7 +161,7 @@
   },
   {
     "name": "Appeal to Emotion",
-    "description": "The fallacy of assuming that one's emotions or feelings are a valid guide to truth. It's the belief that if something feels right, it must be true.",
+    "description": "The fallacy of assuming that feelings are a valid guide to truth: if it feels right, it must be true. Scaring someone into agreement is a separate move: Appeal to Fear.",
     "examples": [
       "This is just how I feel, so it must be true.",
       "I have a bad feeling about this, so we shouldn't do it."
@@ -297,7 +297,7 @@
   },
   {
     "name": "Loaded Question",
-    "description": "A question built on an unproven assumption, so that answering it directly makes you look guilty.",
+    "description": "A question that smuggles in an unproven assumption, so any direct answer seems to admit it.",
     "examples": [
       "Have you stopped copying your homework?",
       "Why is your whole family so bad at driving?"

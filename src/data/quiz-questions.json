@@ -191,7 +191,7 @@
   },
   {
     "fallacy_name": "Appeal to Novelty",
-    "question": "Someone argues that a new diet is the best way to lose weight simply because it's the newest one on the market. This is an...",
+    "question": "A shopper grabs the newest sunscreen on the shelf because it is the newest, sure that new means better. This is an example of...",
     "correct_answer": "Appeal to Novelty"
   },
   {
@@ -331,7 +331,7 @@
   },
   {
     "fallacy_name": "Appeal to Ignorance",
-    "question": "Someone argues, 'No one has ever been able to prove that ghosts don't exist, therefore they must be real.' This is an example of...",
+    "question": "The seller insists the amulet works; after all, no one has proven it doesn't. This is an example of...",
     "correct_answer": "Appeal to Ignorance"
   },
   {
@@ -391,7 +391,7 @@
   },
   {
     "fallacy_name": "Denying the Antecedent",
-    "question": "If it is raining, then the ground is wet. It is not raining. Therefore, the ground is not wet. This is an example of...",
+    "question": "If the oven is on, the kitchen is warm. The oven is not on. Therefore, the kitchen is not warm. This is an example of...",
     "correct_answer": "Denying the Antecedent"
   },
   {
@@ -421,12 +421,12 @@
   },
   {
     "fallacy_name": "Affirming the Consequent",
-    "question": "If it is raining, then the ground is wet. The ground is wet. Therefore, it is raining. This is an example of...",
+    "question": "If the dog is scared, it barks. The dog is barking. Therefore, the dog is scared. This is an example of...",
     "correct_answer": "Affirming the Consequent"
   },
   {
     "fallacy_name": "Affirming the Consequent",
-    "question": "If you have the flu, you will have a fever. You have a fever. Therefore, you have the flu. This is...",
+    "question": "If the factory siren sounds, the workers go home. The workers went home, so the siren must have sounded. This is...",
     "correct_answer": "Affirming the Consequent"
   },
   {
@@ -451,7 +451,7 @@
   },
   {
     "fallacy_name": "Equivocation",
-    "question": "A sign says, 'Fine for parking here.' A person parks their car and gets a ticket. They argue, 'The sign said it was fine!' This is an example of...",
+    "question": "An art teacher says a good artist can draw a crowd. The student sketches a stadium full of faces and claims the requirement is met. This is an example of...",
     "correct_answer": "Equivocation"
   },
   {
@@ -486,7 +486,7 @@
   },
   {
     "fallacy_name": "Fallacy of Composition",
-    "question": "Every player on this basketball team is a star. Therefore, the team is guaranteed to be the best in the league. This is...",
+    "question": "The band's musicians are each famous, so the band itself must be world-famous. This is...",
     "correct_answer": "Fallacy of Composition"
   },
   {
@@ -586,7 +586,7 @@
   },
   {
     "fallacy_name": "Motte-and-Bailey",
-    "question": "A student announces, 'Homework should be banned forever.' When challenged, she says, 'All I meant was teachers could assign slightly less sometimes.' The retreat is an example of...",
+    "question": "A coach promises, 'My program turns anyone into an athlete.' Pressed, he says, 'I only meant regular exercise helps.' This is an example of...",
     "correct_answer": "Motte-and-Bailey"
   },
   {
@@ -631,7 +631,7 @@
   },
   {
     "fallacy_name": "Fallacy of Division",
-    "question": "'This airplane weighs 400 tons, so every single bolt in it must weigh 400 tons too.' This is an example of...",
+    "question": "The orchestra has performed in 40 countries, so its newest violinist must have performed in 40 countries. This is an example of...",
     "correct_answer": "Fallacy of Division"
   },
   {
@@ -641,7 +641,7 @@
   },
   {
     "fallacy_name": "Fallacy of Division",
-    "question": "'Our team is the best in the league, so our newest substitute must be the best player too.' This is an example of...",
+    "question": "'The choir sounds heavenly, so its newest member must be a heavenly singer too.' This is an example of...",
     "correct_answer": "Fallacy of Division"
   }
 ]
