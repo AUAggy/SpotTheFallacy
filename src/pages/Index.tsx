@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   LearningMode,
   FallacyCategory,
@@ -25,7 +25,13 @@ type View = "welcome" | "menu" | "training" | "stats" | "settings";
 
 const Index = () => {
   const { progress, completeOnboarding, getCategoryMastery, getMasteredFallacies } = useProgress();
-  const { theme, setTheme } = useTheme();
+  const { theme, resolvedTheme, setTheme } = useTheme();
+
+  // Keep the browser/PWA chrome color in sync with the active skin.
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", resolvedTheme === "dark" ? "#0e1525" : "#f5f3ed");
+  }, [resolvedTheme]);
   
   const [currentView, setCurrentView] = useState<View>(
     progress.isFirstTime ? "welcome" : "menu"

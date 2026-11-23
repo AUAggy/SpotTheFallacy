@@ -7,90 +7,95 @@ All colors MUST be HSL.
 */
 
 @layer base {
+  /* Light skin: warm parchment page, green-charcoal ink, burnt-rust accent.
+     (#f5f3ed page, #222923 ink, #9c4a04 rust, #526052 sage, #e4e0d6 border). */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 45 29% 95%;
+    --foreground: 128 9% 15%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 45 35% 97%;
+    --card-foreground: 128 9% 15%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 45 35% 97%;
+    --popover-foreground: 128 9% 15%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 28 95% 31%;
+    --primary-foreground: 45 29% 95%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 45 22% 91%;
+    --secondary-foreground: 128 9% 15%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 45 22% 91%;
+    --muted-foreground: 120 8% 35%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 45 26% 89%;
+    --accent-foreground: 128 9% 15%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 43 21% 87%;
+    --input: 43 21% 87%;
+    --ring: 28 95% 31%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
+    --sidebar-background: 45 26% 93%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-foreground: 128 8% 25%;
 
-    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary: 28 95% 31%;
 
-    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-primary-foreground: 45 29% 95%;
 
-    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent: 45 24% 89%;
 
-    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-accent-foreground: 128 9% 15%;
 
-    --sidebar-border: 220 13% 91%;
+    --sidebar-border: 43 20% 85%;
 
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-ring: 28 95% 31%;
   }
 
+  /* Dark skin: midnight navy page (visibly blue, lifted off pure black),
+     soft blue-white ink, sky-blue accent.
+     (#0e1525 page, #e6edf7 ink, #7dd3fc sky, #a9bad0 muted, #24324d border). */
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 222 45% 10%;
+    --foreground: 215 55% 94%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 220 42% 13%;
+    --card-foreground: 215 55% 94%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 220 42% 13%;
+    --popover-foreground: 215 55% 94%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 199 95% 74%;
+    --primary-foreground: 222 45% 10%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 219 36% 17%;
+    --secondary-foreground: 215 55% 94%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 219 36% 17%;
+    --muted-foreground: 211 28% 74%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 218 40% 20%;
+    --accent-foreground: 215 55% 94%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 220 36% 22%;
+    --input: 220 36% 22%;
+    --ring: 199 95% 74%;
+    --sidebar-background: 220 40% 11%;
+    --sidebar-foreground: 215 45% 90%;
+    --sidebar-primary: 199 95% 74%;
+    --sidebar-primary-foreground: 222 45% 10%;
+    --sidebar-accent: 218 40% 20%;
+    --sidebar-accent-foreground: 215 55% 94%;
+    --sidebar-border: 220 36% 22%;
+    --sidebar-ring: 199 95% 74%;
   }
 }
 
