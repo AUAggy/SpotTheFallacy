@@ -6,8 +6,7 @@ import { enhancedFallacies, enhancedQuestions } from "@/data/enhancedData";
 /**
  * Copy quality gate: Richard Feynman clarity + correctness, with room for
  * high-schooler-appropriate humor. Machine-checkable rules live here;
- * humor and pattern-vs-fallacy SEMANTICS are judged by the critic agent
- * (see plans/fallacy-trainer-v2.md, "Copy standard").
+ * humor and pattern-vs-fallacy SEMANTICS are judged by a reviewer.
  *
  * Word limits are calibrated to current data p100 plus headroom. Tighten
  * them as the copy pass lands; never loosen them to make a test pass.

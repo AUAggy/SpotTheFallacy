@@ -1,6 +1,6 @@
 # Annotation guidelines (codebook)
 
-The construct this app teaches, and the rules every quiz item must satisfy. Future content batches pass this codebook through the blind panel (`docs/qa/panel-protocol.md`) before merge. Source basis: standard reference taxonomies (Internet Encyclopedia of Philosophy fallacy entries, Dowden; *The Fallacy Files*, Curtis; Walton's *Informal Fallacies*), with the app's deliberate deviations flagged below.
+The construct this app teaches, and the rules every quiz item must satisfy. Future content batches pass this codebook through a blind AI review round before merge. Source basis: standard reference taxonomies (Internet Encyclopedia of Philosophy fallacy entries, Dowden; *The Fallacy Files*, Curtis; Walton's *Informal Fallacies*), with the app's deliberate deviations flagged below.
 
 ## Standing taxonomy decision
 
@@ -64,4 +64,4 @@ The single source of truth is `confusionNotes` in `src/data/enhancedData.ts` (on
 4. **Examples must not give away stems.** Entry examples and quiz stems are checked by normalized-similarity gates (cross-entry 0.66; example-to-stem 0.52 same fallacy, 0.55 cross-label), with calibration canaries in `src/test/contentPolicy.test.ts`.
 5. **Every fallacy ships a specific valid version** (never the generic fallback), a specific three-step pattern, and a zinger; copy limits per `src/test/copyQuality.test.ts`.
 6. **Bare scenarios.** The stem is only the scenario. The page asks "Which fallacy is this?"; never end a stem with "This is an...", which can leak or contradict the answer.
-7. **Originality.** No verbatim reference text; retained canonical material is recorded in `docs/qa/sources.md`.
+7. **Originality.** No verbatim reference text.

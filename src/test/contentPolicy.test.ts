@@ -12,7 +12,7 @@ import type { Fallacy, QuizQuestion } from "@/data/types";
 
 // Similarity metric: difflib.SequenceMatcher-equivalent ratio on text that is
 // lowercased with punctuation stripped. Thresholds were calibrated against the
-// corpus itself (see plans/qa-assessment-and-remediation.md §5 Phase 0); the
+// corpus itself; the
 // KNOWN_* fixtures below pin the calibration: a threshold that stops flagging
 // its own known-bad pair is mis-calibrated and must be re-derived, not relaxed.
 

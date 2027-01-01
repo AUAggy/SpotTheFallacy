@@ -104,7 +104,7 @@ python3 scripts/pwa_harness.py             # manifest, icons, service worker, of
 2. Add 3 questions to `src/data/quiz-questions.json` (answer key only; options are generated)
 3. Wire it through `src/data/enhancedData.ts`: category, pattern, valid version, zinger, confusion pairs, and a note for every wrong option served
 4. `npm run test` enforces the rest
-5. Follow `docs/annotation-guidelines.md`; new content passes a blind AI review round (`docs/qa/panel-protocol.md`) before it merges
+5. Follow `docs/annotation-guidelines.md`; new content passes a blind AI review round before it merges
 
 ## Feedback
 
