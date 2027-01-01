@@ -54,7 +54,7 @@ The catalog is a **flat list of 43 entries mixing logical fallacies, rhetorical 
 
 ## Distinguishers (authoritative set)
 
-The single source of truth is `confusionNotes` in `src/data/enhancedData.ts` (65 directed notes, one per servable confusion pair). The note must name the partner fallacy verbatim, stay plain, and teach the boundary in one sentence. Do not duplicate them here; edit them there, and the T6 test enforces coverage.
+The single source of truth is `confusionNotes` in `src/data/enhancedData.ts` (one directed note for every wrong option the generator serves). The note must name the partner fallacy verbatim, stay plain, and teach the boundary in one sentence. Do not duplicate them here; edit them there, and the T6 test enforces coverage.
 
 ## Item-writing rules
 
@@ -62,6 +62,6 @@ The single source of truth is `confusionNotes` in `src/data/enhancedData.ts` (65
 2. **Hypernym policy.** A key's hypernym (see `HYPONYM_OF`) is never served as a distractor: picking the general term for a specific mechanism is defensible, not wrong. The hyponym may serve when the key is the hypernym, but then the stem must be genuinely generic.
 3. **Boundary visibility.** When a confusion pair is served (all `confusedWith` entries are always served before category fallback), the stem must contain the pair's distinguishing mark (e.g. stipulated definition up front for Definist vs redefinition after counterexample for No True Scotsman).
 4. **Examples must not give away stems.** Entry examples and quiz stems are checked by normalized-similarity gates (cross-entry 0.66; example-to-stem 0.52 same fallacy, 0.55 cross-label), with calibration canaries in `src/test/contentPolicy.test.ts`.
-5. **Every fallacy ships a specific valid version** (never the generic fallback), a specific 3-box diagram, key terms, and a zinger; copy limits per `src/test/copyQuality.test.ts`.
-6. **Difficulty honesty.** Difficulty is computed from served options; do not hand-tune.
+5. **Every fallacy ships a specific valid version** (never the generic fallback), a specific three-step pattern, and a zinger; copy limits per `src/test/copyQuality.test.ts`.
+6. **Bare scenarios.** The stem is only the scenario. The page asks "Which fallacy is this?"; never end a stem with "This is an...", which can leak or contradict the answer.
 7. **Originality.** No verbatim reference text; retained canonical material is recorded in `docs/qa/sources.md`.
