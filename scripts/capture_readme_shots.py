@@ -1,15 +1,16 @@
 """Capture README screenshots: mid-game play in tablet + mobile portrait.
 Output: docs/screenshots/*.png (2x scale for crisp rendering on GitHub)."""
+import os
 import json, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-BASE = "http://localhost:8080"
+BASE = os.environ.get("BASE_URL", "http://localhost:8080")
 OUT = Path("docs/screenshots")
 OUT.mkdir(parents=True, exist_ok=True)
 
 FRESH = {
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "fallacyStats": {
         "Ad Hominem": {"totalSeen": 6, "correctFirstTry": 5, "correctAfterRetry": 1, "incorrect": 0, "lastSeen": int(time.time()*1000), "attempts": [1,1,2,1]},
         "Straw Man": {"totalSeen": 5, "correctFirstTry": 4, "correctAfterRetry": 1, "incorrect": 0, "lastSeen": int(time.time()*1000), "attempts": [1,1,1,2]},
@@ -23,12 +24,13 @@ FRESH = {
         {"date": int(time.time()*1000) - 172800000, "mode": "daily", "questionsAnswered": 5, "correctFirstTry": 4, "mastered": 3, "duration": 140000},
     ],
     "streak": {"current": 4, "longest": 9, "lastActiveDate": time.ctime()},
-    "preferences": {"showOnboarding": False},
     "lastUpdated": int(time.time()*1000), "totalQuestionsAnswered": 47,
     "sessionsCompleted": 11, "correctStreak": 0, "lastMasteryUp": None,
     "daily": {"lastPlayedDate": None, "history": []},
-    "isFirstTime": False,
 }
+
+def option(page, name):
+    return page.locator(f'main button[data-option="{name}"]')
 
 def run(vp_name, width, height, dsf, out):
     with sync_playwright() as pw:
@@ -45,30 +47,30 @@ def run(vp_name, width, height, dsf, out):
         }""")
         tmap = {t["question"]: t for t in truth}
 
-        page.locator("button", has_text="Start Training").first.click()
-        page.wait_for_selector("header span")
+        page.locator("section[aria-labelledby=modes] button", has_text="Practice").click()
+        page.get_by_test_id("counter").wait_for()
 
         # answer three questions to reach a believable mid-session state (4/10)
         for i in range(3):
-            qtext = page.locator("main h3").first.inner_text()
+            qtext = page.get_by_test_id("scenario").inner_text()
             t = tmap[qtext]
             pick_correct = (i != 1)  # one miss mid-session for the retry path
             if pick_correct:
-                page.locator("button", has_text=t["correct"]).first.click()
+                option(page, t["correct"]).click()
             else:
                 wrong = [o for o in t["options"] if o != t["correct"]][0]
-                page.locator("button", has_text=wrong).first.click()
+                option(page, wrong).click()
                 page.wait_for_timeout(400)
                 # retry until correct (training mode allows it)
-                page.locator("button", has_text=t["correct"]).first.click()
+                option(page, t["correct"]).click()
             page.wait_for_selector("text=Continue", timeout=5000)
             page.get_by_role("button", name="Continue").click()
             page.wait_for_timeout(250)
 
         # land on the rich feedback panel for the screenshot
-        qtext = page.locator("main h3").first.inner_text()
+        qtext = page.get_by_test_id("scenario").inner_text()
         t = tmap[qtext]
-        page.locator("button", has_text=t["correct"]).first.click()
+        option(page, t["correct"]).click()
         page.wait_for_selector("text=Continue", timeout=5000)
         page.screenshot(path=str(OUT / out), full_page=True)
         print(f"captured {vp_name}")

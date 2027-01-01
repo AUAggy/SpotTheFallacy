@@ -4,7 +4,7 @@ QA panel export: builds the blind artifacts for a review round under
 .critic/qa/<round>/.
 
 Outputs:
-  blind.json        [{id, stem, options[4], difficulty}]  items + options shuffled
+  blind.json        [{id, stem, options[4]}]  items + options shuffled
   blind-catalog.json[{entry_id, description, examples, valid_version, category}]
   catalog.json      the 43 label names (closed label set)
   key.json          id -> {fallacy, answer, entry}; never referenced by briefs
@@ -63,15 +63,6 @@ def served_options(fallacies: list, questions: list, cat: dict, conf: dict, hyp:
     return out
 
 
-def assess_difficulty(q: dict, opts: list) -> int:
-    words = q["question"].lower().split()
-    people = len(re.findall(r"person [a-z]:|senator [a-z]:", q["question"], re.I)) > 1
-    nuanced = len(words) > 50
-    similar = len([o for o in opts if "Appeal" in o or "Fallacy" in o]) > 2
-    score = sum([people, nuanced, similar, len(words) > 40])
-    return 3 if score >= 3 else (2 if score >= 1 else 1)
-
-
 def verify(fallacies, questions, cat, conf, options, hyp) -> None:
     checks = []
 
@@ -91,11 +82,6 @@ def verify(fallacies, questions, cat, conf, options, hyp) -> None:
                        for o in d if o in conf.get(q["correct_answer"], []))
     check("195 served confusion-edge instances", served_edges == 195, str(served_edges))
     check("129 questions", len(questions) == 129, str(len(questions)))
-    dist = {}
-    for q, d in zip(questions, options):
-        v = assess_difficulty(q, [q["correct_answer"], *d])
-        dist[v] = dist.get(v, 0) + 1
-    check("difficulty distribution 70x1/59x2 (post options-array removal)", dist == {1: 70, 2: 59}, str(dist))
     if not all(checks):
         sys.exit("FAIL export replication no longer matches enhancedData.ts; update this script first")
     print("verify: all drift checks passed")
@@ -149,8 +135,7 @@ def main() -> None:
         qid = f"item-{n:03d}"
         opts = [q["correct_answer"], *options[qi]]
         rng.shuffle(opts)
-        items.append({"id": qid, "stem": q["question"], "options": opts,
-                      "difficulty": assess_difficulty(q, opts)})
+        items.append({"id": qid, "stem": q["question"], "options": opts})
         key[qid] = {"fallacy": q["fallacy_name"], "answer": q["correct_answer"],
                     "entry": entry_ids[q["fallacy_name"]]}
 

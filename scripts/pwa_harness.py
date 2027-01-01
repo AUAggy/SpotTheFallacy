@@ -26,21 +26,18 @@ OUT.mkdir(parents=True, exist_ok=True)
 checks = []
 console_errors = []
 
-# Skip onboarding so the harness asserts against the menu. The app reads this
-# on first paint; the shape matches the other harnesses and useProgress.tsx.
+# An empty profile. The app reads this on first paint; the shape matches the other harnesses and useProgress.tsx.
 FRESH = {
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "fallacyStats": {},
     "sessionHistory": [],
     "streak": {"current": 0, "longest": 0, "lastActiveDate": None},
-    "preferences": {"showOnboarding": False},
     "lastUpdated": 0,
     "totalQuestionsAnswered": 0,
     "sessionsCompleted": 0,
     "correctStreak": 0,
     "lastMasteryUp": None,
     "daily": {"lastPlayedDate": None, "history": []},
-    "isFirstTime": False,
 }
 
 
@@ -158,10 +155,10 @@ def main():
             page.reload(wait_until="domcontentloaded")
             page.wait_for_selector("h1", timeout=10000)
             heading = page.locator("h1").first.inner_text()
-            check("app shell is served from cache while offline", "Spot The Fallacy" in heading, heading)
+            check("app shell is served from cache while offline", "bad arguments" in heading, heading)
             check(
                 "app is interactive while offline (react mounted)",
-                page.locator("text=Training Mode").count() > 0,
+                page.locator("main button[data-option]").count() == 4,
             )
         except Exception as exc:  # noqa: BLE001 - report, do not raise
             check("offline reload works", False, str(exc)[:200])
