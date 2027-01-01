@@ -1,647 +1,647 @@
 [
   {
     "fallacy_name": "Ad Hominem",
-    "question": "A city council member presents a detailed plan for improving local parks. Her opponent responds, 'How can we trust a plan from someone who was fined for a parking ticket last year?' What fallacy is being used?",
+    "question": "A city council member presents a detailed plan for improving local parks. Her opponent responds, 'How can we trust a plan from someone who was fined for a parking ticket last year?'",
     "correct_answer": "Ad Hominem"
   },
   {
     "fallacy_name": "Ad Hominem",
-    "question": "On a tech forum, a user posts a well-researched critique of a new smartphone. Another user replies, 'Nobody should listen to a whiner like you.' This is an example of...",
+    "question": "On a tech forum, a user posts a well-researched critique of a new smartphone. Another user replies, 'Nobody should listen to a whiner like you.'",
     "correct_answer": "Ad Hominem"
   },
   {
     "fallacy_name": "Ad Hominem",
-    "question": "During a debate about economic policy, one candidate says, 'My opponent's proposal is worthless. He's a billionaire who is completely out of touch with the common person.' This argument is a...",
+    "question": "During a debate about economic policy, one candidate says, 'My opponent's proposal is worthless. He's a billionaire who is completely out of touch with the common person.'",
     "correct_answer": "Ad Hominem"
   },
   {
     "fallacy_name": "Straw Man",
-    "question": "Parent: 'I think children should have a more balanced diet and eat less candy.' Friend: 'So you're saying they should never have any treats and be miserable all the time?' The friend is using what fallacy?",
+    "question": "Parent: 'I think children should have a more balanced diet and eat less candy.' Friend: 'So you're saying they should never have any treats and be miserable all the time?'",
     "correct_answer": "Straw Man"
   },
   {
     "fallacy_name": "Straw Man",
-    "question": "Senator A: 'I believe we need to invest more in our public transportation system.' Senator B: 'My colleague wants to force everyone onto crowded buses and take away their freedom to drive. This is an attack on the suburban way of life.' Senator B's argument is a...",
+    "question": "Senator A: 'I believe we need to invest more in our public transportation system.' Senator B: 'My colleague wants to force everyone onto crowded buses and take away their freedom to drive. This is an attack on the suburban way of life.'",
     "correct_answer": "Straw Man"
   },
   {
     "fallacy_name": "Straw Man",
-    "question": "A student suggests to their teacher that the class could benefit from more hands-on projects. The teacher replies, 'So you're saying I should throw out the entire curriculum and just let you play with toys all day?' This is a...",
+    "question": "A student suggests to their teacher that the class could benefit from more hands-on projects. The teacher replies, 'So you're saying I should throw out the entire curriculum and just let you play with toys all day?'",
     "correct_answer": "Straw Man"
   },
   {
     "fallacy_name": "Scapegoat",
-    "question": "A company's profits are down. The CEO announces, 'The reason for our poor performance this quarter isn't our strategy, but the negative attitude of a few employees in the sales department.' This is an example of...",
+    "question": "A company's profits are down. The CEO announces, 'The reason for our poor performance this quarter isn't our strategy, but the negative attitude of a few employees in the sales department.'",
     "correct_answer": "Scapegoat"
   },
   {
     "fallacy_name": "Scapegoat",
-    "question": "A sports team loses a championship game. The coach blames the loss entirely on a single referee's call, ignoring the team's own mistakes throughout the game. This is...",
+    "question": "A sports team loses a championship game. The coach blames the loss entirely on a single referee's call, ignoring the team's own mistakes throughout the game.",
     "correct_answer": "Scapegoat"
   },
   {
     "fallacy_name": "Scapegoat",
-    "question": "After a community project fails to get funding, a local leader says, 'This project was perfect, but it was sabotaged by a small group of critics who spread misinformation.' This is an example of...",
+    "question": "After a community project fails to get funding, a local leader says, 'This project was perfect, but it was sabotaged by a small group of critics who spread misinformation.'",
     "correct_answer": "Scapegoat"
   },
   {
     "fallacy_name": "No True Scotsman",
-    "question": "Person A: 'All dedicated programmers write code every single day.' Person B: 'I consider myself a dedicated programmer, but I take weekends off.' Person A: 'Well, no *truly* dedicated programmer would do that.' This is a classic case of...",
+    "question": "Person A: 'All dedicated programmers write code every single day.' Person B: 'I consider myself a dedicated programmer, but I take weekends off.' Person A: 'Well, no truly dedicated programmer would do that.'",
     "correct_answer": "No True Scotsman"
   },
   {
     "fallacy_name": "No True Scotsman",
-    "question": "A food critic states, 'No respectable chef would ever use canned tomatoes.' When presented with a famous chef who does, the critic replies, 'Then that chef isn't truly respectable.' This is...",
+    "question": "A food critic states, 'No respectable chef would ever use canned tomatoes.' When presented with a famous chef who does, the critic replies, 'Then that chef isn't truly respectable.'",
     "correct_answer": "No True Scotsman"
   },
   {
     "fallacy_name": "No True Scotsman",
-    "question": "A fan says, 'Any real fan of this band would own all their albums on vinyl.' When a friend says they love the band but only stream their music, the fan scoffs, 'Then you're not a *real* fan.' This is an example of...",
+    "question": "A fan says, 'Any real fan of this band would own all their albums on vinyl.' When a friend says they love the band but only stream their music, the fan scoffs, 'Then you're not a real fan.'",
     "correct_answer": "No True Scotsman"
   },
   {
     "fallacy_name": "Tu Quoque",
-    "question": "After being told by his friend that he should stop smoking because it's unhealthy, John replies, 'Why should I listen to you? You eat junk food every day!' John's response is a...",
+    "question": "After being told by his friend that he should stop smoking because it's unhealthy, John replies, 'Why should I listen to you? You eat junk food every day!'",
     "correct_answer": "Tu Quoque"
   },
   {
     "fallacy_name": "Tu Quoque",
-    "question": "A politician is criticized for voting against an environmental protection bill. She responds, 'My opponent, who is criticizing me, drove a gas-guzzling SUV to this debate.' This is an example of...",
+    "question": "A politician is criticized for voting against an environmental protection bill. She responds, 'My opponent, who is criticizing me, drove a gas-guzzling SUV to this debate.'",
     "correct_answer": "Tu Quoque"
   },
   {
     "fallacy_name": "Tu Quoque",
-    "question": "A manager tells an employee they need to improve their punctuality. The employee replies, 'Well, I saw you come in late twice last week, so you can't talk.' This is a...",
+    "question": "A manager tells an employee they need to improve their punctuality. The employee replies, 'Well, I saw you come in late twice last week, so you can't talk.'",
     "correct_answer": "Tu Quoque"
   },
   {
     "fallacy_name": "Argument from Motive",
-    "question": "A scientist publishes a study showing a certain pesticide is harmful. A critic dismisses the study by saying, 'This scientist's research was funded by a rival chemical company, so of course, the results are biased.' This is an...",
+    "question": "A scientist publishes a study showing a certain pesticide is harmful. A critic dismisses the study by saying, 'This scientist's research was funded by a rival chemical company, so of course, the results are biased.'",
     "correct_answer": "Argument from Motive"
   },
   {
     "fallacy_name": "Argument from Motive",
-    "question": "A celebrity advocates for a vegetarian diet. Someone comments, 'She's only saying that because she's invested in a company that sells plant-based foods.' This is an example of...",
+    "question": "A celebrity advocates for a vegetarian diet. Someone comments, 'She's only saying that because she's invested in a company that sells plant-based foods.'",
     "correct_answer": "Argument from Motive"
   },
   {
     "fallacy_name": "Argument from Motive",
-    "question": "A group of citizens protests the construction of a new factory. A local official tells the media, 'They are only protesting because they don't want their property values to go down.' This is a...",
+    "question": "A group of citizens protests the construction of a new factory. A local official tells the media, 'They are only protesting because they don't want their property values to go down.'",
     "correct_answer": "Argument from Motive"
   },
   {
     "fallacy_name": "Red Herring",
-    "question": "When a reporter asks a CEO about his company's poor environmental record, the CEO replies, 'We are very proud of the new employee wellness program we've introduced this year, which is a model for the industry.' This is a...",
+    "question": "When a reporter asks a CEO about his company's poor environmental record, the CEO replies, 'We are very proud of the new employee wellness program we've introduced this year, which is a model for the industry.'",
     "correct_answer": "Red Herring"
   },
   {
     "fallacy_name": "Red Herring",
-    "question": "During a discussion about whether a school needs more funding for its arts program, a parent says, 'The real issue is that students these days don't have enough discipline.' This is an example of...",
+    "question": "During a discussion about whether a school needs more funding for its arts program, a parent says, 'The real issue is that students these days don't have enough discipline.'",
     "correct_answer": "Red Herring"
   },
   {
     "fallacy_name": "Red Herring",
-    "question": "A student is caught cheating on a test. When confronted by the teacher, the student says, 'I know I made a mistake, but think about how much pressure students are under these days.' This is a...",
+    "question": "A student is caught cheating on a test. When confronted by the teacher, the student says, 'I know I made a mistake, but think about how much pressure students are under these days.'",
     "correct_answer": "Red Herring"
   },
   {
     "fallacy_name": "Appeal to Nature",
-    "question": "A company advertises its new soda with the slogan, 'Made with 100% natural sugars, so you know it's good for you.' This marketing relies on...",
+    "question": "A company advertises its new soda with the slogan, 'Made with 100% natural sugars, so you know it's good for you.'",
     "correct_answer": "Appeal to Nature"
   },
   {
     "fallacy_name": "Appeal to Nature",
-    "question": "Someone argues, 'Herbal remedies are much safer than modern medicine because they come from plants.' This reasoning is an example of...",
+    "question": "Someone argues, 'Herbal remedies are much safer than modern medicine because they come from plants.'",
     "correct_answer": "Appeal to Nature"
   },
   {
     "fallacy_name": "Appeal to Nature",
-    "question": "A fitness influencer claims, 'Our ancestors didn't eat processed foods, so we shouldn't either. Stick to what's natural.' This is an...",
+    "question": "A fitness influencer claims, 'Our ancestors didn't eat processed foods, so we shouldn't either. Stick to what's natural.'",
     "correct_answer": "Appeal to Nature"
   },
   {
     "fallacy_name": "Appeal to Authority",
-    "question": "A commercial features a famous basketball player endorsing a specific brand of car, suggesting it's the best choice. This is an...",
+    "question": "A commercial features a famous basketball player endorsing a specific brand of car, suggesting it's the best choice.",
     "correct_answer": "Appeal to Authority"
   },
   {
     "fallacy_name": "Appeal to Authority",
-    "question": "Someone says, 'My doctor, who is a leading expert in cardiology, said that this political candidate is the best choice for the country.' This is an example of...",
+    "question": "Someone says, 'My doctor, who is a leading expert in cardiology, said that this political candidate is the best choice for the country.'",
     "correct_answer": "Appeal to Authority"
   },
   {
     "fallacy_name": "Appeal to Authority",
-    "question": "A student tells their friend, 'We should use this textbook for our history essay because a famous tech streamer said it's the best one.' This is an example of...",
+    "question": "A student tells their friend, 'We should use this textbook for our history essay because a famous tech streamer said it's the best one.'",
     "correct_answer": "Appeal to Authority"
   },
   {
     "fallacy_name": "Appeal to Probability",
-    "question": "Someone decides not to fly on a plane because they think, 'With so many flights every day, one of them is bound to crash, and it might be mine.' This is an...",
+    "question": "Someone decides not to fly on a plane because they think, 'With so many flights every day, one of them is bound to crash, and it might be mine.'",
     "correct_answer": "Appeal to Probability"
   },
   {
     "fallacy_name": "Appeal to Probability",
-    "question": "A student doesn't study for a test because they think, 'It's very likely the teacher will ask questions about the topics I already know.' This is an example of...",
+    "question": "A student doesn't study for a test because they think, 'It's very likely the teacher will ask questions about the topics I already know.'",
     "correct_answer": "Appeal to Probability"
   },
   {
     "fallacy_name": "Appeal to Probability",
-    "question": "A commuter refuses to take the train because 'a crash could happen any day, so one will definitely happen to me.' This is an example of...",
+    "question": "A commuter refuses to take the train because 'a crash could happen any day, so one will definitely happen to me.'",
     "correct_answer": "Appeal to Probability"
   },
   {
     "fallacy_name": "Appeal to Tradition",
-    "question": "A university's board of trustees rejects a proposal to update its curriculum, saying, 'We have taught the same way for 100 years, and that has served us well. There is no need for change.' This is an...",
+    "question": "A university's board of trustees rejects a proposal to update its curriculum, saying, 'We have taught the same way for 100 years, and that has served us well. There is no need for change.'",
     "correct_answer": "Appeal to Tradition"
   },
   {
     "fallacy_name": "Appeal to Tradition",
-    "question": "Someone argues that a certain holiday should be celebrated in a specific way because 'that's how we've always done it.' This is an example of...",
+    "question": "Someone argues that a certain holiday should be celebrated in a specific way because 'that's how we've always done it.'",
     "correct_answer": "Appeal to Tradition"
   },
   {
     "fallacy_name": "Appeal to Tradition",
-    "question": "A company refuses to adopt new, more efficient technology because 'the old way of doing things has worked for us for generations.' This is an...",
+    "question": "A company refuses to adopt new, more efficient technology because 'the old way of doing things has worked for us for generations.'",
     "correct_answer": "Appeal to Tradition"
   },
   {
     "fallacy_name": "Appeal to Popularity",
-    "question": "A teenager argues to their parents, 'Everyone at my school has the new smartphone, so I need one too.' This is an example of...",
+    "question": "A teenager argues to their parents, 'Everyone at my school has the new smartphone, so I need one too.'",
     "correct_answer": "Appeal to Popularity"
   },
   {
     "fallacy_name": "Appeal to Popularity",
-    "question": "A movie is advertised as the '#1 movie in the country,' implying that because it's popular, it must be good. This is an...",
+    "question": "A movie is advertised as the '#1 movie in the country,' implying that because it's popular, it must be good.",
     "correct_answer": "Appeal to Popularity"
   },
   {
     "fallacy_name": "Appeal to Popularity",
-    "question": "A political candidate's main argument is that their poll numbers are higher than their opponents, so they are the best choice. This is an example of...",
+    "question": "A political candidate's main argument is that their poll numbers are higher than their opponents, so they are the best choice.",
     "correct_answer": "Appeal to Popularity"
   },
   {
     "fallacy_name": "Appeal to Novelty",
-    "question": "A company launches a 'new and improved' version of its product, and its marketing campaign focuses solely on the fact that it's new, implying it's better. This is an...",
+    "question": "A company launches a 'new and improved' version of its product, and its marketing campaign focuses solely on the fact that it's new, implying it's better.",
     "correct_answer": "Appeal to Novelty"
   },
   {
     "fallacy_name": "Appeal to Novelty",
-    "question": "A manager decides to implement a new workflow system simply because it's the latest trend in management, without considering if it's a good fit for the team. This is an example of...",
+    "question": "A manager decides to implement a new workflow system simply because it's the latest trend in management, without considering if it's a good fit for the team.",
     "correct_answer": "Appeal to Novelty"
   },
   {
     "fallacy_name": "Appeal to Novelty",
-    "question": "A shopper grabs the newest sunscreen on the shelf because it is the newest, sure that new means better. This is an example of...",
+    "question": "A shopper grabs the newest sunscreen on the shelf because it is the newest, sure that new means better.",
     "correct_answer": "Appeal to Novelty"
   },
   {
     "fallacy_name": "Cherry Picking",
-    "question": "A report on the safety of a new car highlights the car's excellent performance in a few specific crash tests, while ignoring the tests where it performed poorly. This is an example of...",
+    "question": "A report on the safety of a new car highlights the car's excellent performance in a few specific crash tests, while ignoring the tests where it performed poorly.",
     "correct_answer": "Cherry Picking"
   },
   {
     "fallacy_name": "Cherry Picking",
-    "question": "A person who believes that a certain city is unsafe points to a few recent crime stories in the news, while ignoring the city's overall low crime rate. This is...",
+    "question": "A person who believes that a certain city is unsafe points to a few recent crime stories in the news, while ignoring the city's overall low crime rate.",
     "correct_answer": "Cherry Picking"
   },
   {
     "fallacy_name": "Cherry Picking",
-    "question": "A company's annual report boasts about its record sales in one division, while conveniently leaving out the poor performance of its other divisions. This is an example of...",
+    "question": "A company's annual report boasts about its record sales in one division, while conveniently leaving out the poor performance of its other divisions.",
     "correct_answer": "Cherry Picking"
   },
   {
     "fallacy_name": "Gambler's Fallacy",
-    "question": "After flipping a coin and getting heads five times in a row, a person believes that the next flip is more likely to be tails. This is an example of...",
+    "question": "After flipping a coin and getting heads five times in a row, a person believes that the next flip is more likely to be tails.",
     "correct_answer": "Gambler's Fallacy"
   },
   {
     "fallacy_name": "Gambler's Fallacy",
-    "question": "A basketball player has missed their last ten shots. A fan thinks, 'He's due for a basket now.' This is an example of...",
+    "question": "A basketball player has missed their last ten shots. A fan thinks, 'He's due for a basket now.'",
     "correct_answer": "Gambler's Fallacy"
   },
   {
     "fallacy_name": "Gambler's Fallacy",
-    "question": "A person has had a string of bad luck. They think, 'Something good is bound to happen to me soon to balance it out.' This is an...",
+    "question": "A person has had a string of bad luck. They think, 'Something good is bound to happen to me soon to balance it out.'",
     "correct_answer": "Gambler's Fallacy"
   },
   {
     "fallacy_name": "Texas Sharpshooter",
-    "question": "A psychic claims to have predicted a major earthquake. It turns out they made hundreds of vague predictions, and one of them happened to be close to a real event. They then highlight this one 'hit' as proof of their powers. This is an example of...",
+    "question": "A psychic claims to have predicted a major earthquake. It turns out they made hundreds of vague predictions, and one of them happened to be close to a real event. They then highlight this one 'hit' as proof of their powers.",
     "correct_answer": "Texas Sharpshooter"
   },
   {
     "fallacy_name": "Texas Sharpshooter",
-    "question": "A study finds a correlation between eating a specific type of berry and living a long life. It turns out the researchers looked at thousands of different foods and only reported the one that showed a statistically significant (but likely random) correlation. This is...",
+    "question": "A study finds a correlation between eating a specific type of berry and living a long life. It turns out the researchers looked at thousands of different foods and only reported the one that showed a statistically significant (but likely random) correlation.",
     "correct_answer": "Texas Sharpshooter"
   },
   {
     "fallacy_name": "Texas Sharpshooter",
-    "question": "A dart player throws twenty darts at a wall, draws a circle around the five closest together, and announces he was aiming at that spot all along. This is an example of...",
+    "question": "A dart player throws twenty darts at a wall, draws a circle around the five closest together, and announces he was aiming at that spot all along.",
     "correct_answer": "Texas Sharpshooter"
   },
   {
     "fallacy_name": "Non Sequitur",
-    "question": "Someone argues, 'This is the best movie of the year because the lead actor is my favorite.' This is an example of...",
+    "question": "Someone argues, 'This is the best movie of the year because the lead actor is my favorite.'",
     "correct_answer": "Non Sequitur"
   },
   {
     "fallacy_name": "Non Sequitur",
-    "question": "A politician says, 'I'm a family man, so you can trust me to balance the budget.' This is a...",
+    "question": "A politician says, 'I'm a family man, so you can trust me to balance the budget.'",
     "correct_answer": "Non Sequitur"
   },
   {
     "fallacy_name": "Non Sequitur",
-    "question": "A student writes in an essay, 'The sky is blue, therefore, dogs are the best pets.' This is an example of...",
+    "question": "A student writes in an essay, 'The sky is blue, therefore, dogs are the best pets.'",
     "correct_answer": "Non Sequitur"
   },
   {
     "fallacy_name": "Magical Thinking",
-    "question": "A person wears their 'lucky' shirt to every job interview, believing it's the reason they get offers. This is an example of...",
+    "question": "A person wears their 'lucky' shirt to every job interview, believing it's the reason they get offers.",
     "correct_answer": "Magical Thinking"
   },
   {
     "fallacy_name": "Magical Thinking",
-    "question": "A fan believes that if they don't watch their favorite team's game, the team will lose. This is...",
+    "question": "A fan believes that if they don't watch their favorite team's game, the team will lose.",
     "correct_answer": "Magical Thinking"
   },
   {
     "fallacy_name": "Magical Thinking",
-    "question": "A person avoids stepping on cracks in the sidewalk because they believe it will bring them bad luck. This is an example of...",
+    "question": "A person avoids stepping on cracks in the sidewalk because they believe it will bring them bad luck.",
     "correct_answer": "Magical Thinking"
   },
   {
     "fallacy_name": "Moving the Goalposts",
-    "question": "Person A: 'You need to prove that your new diet works.' Person B provides scientific studies. Person A: 'Okay, but now you need to prove that it works for people with my specific genetic makeup.' This is an example of...",
+    "question": "Person A: 'You need to prove that your new diet works.' Person B provides scientific studies. Person A: 'Okay, but now you need to prove that it works for people with my specific genetic makeup.'",
     "correct_answer": "Moving the Goalposts"
   },
   {
     "fallacy_name": "Moving the Goalposts",
-    "question": "A software developer fixes a bug reported by a client. The client then says, 'Okay, it's fixed, but now the button should be a different color.' This is...",
+    "question": "A friend says he'll believe you can cook when you make one decent dinner. You make it, and he has seconds. Then he says, 'One dinner proves nothing. Do a whole week.'",
     "correct_answer": "Moving the Goalposts"
   },
   {
     "fallacy_name": "Moving the Goalposts",
-    "question": "A conspiracy theorist is shown evidence that disproves their theory. They respond by saying, 'That's what they want you to believe. Now you have to prove that this evidence isn't fake.' This is an example of...",
+    "question": "A conspiracy theorist is shown evidence that disproves their theory. They respond by saying, 'That's what they want you to believe. Now you have to prove that this evidence isn't fake.'",
     "correct_answer": "Moving the Goalposts"
   },
   {
     "fallacy_name": "Overgeneralization",
-    "question": "After visiting a new city and having a bad experience at one restaurant, a person concludes that all restaurants in that city are terrible. This is an example of...",
+    "question": "After visiting a new city and having a bad experience at one restaurant, a person concludes that all restaurants in that city are terrible.",
     "correct_answer": "Overgeneralization"
   },
   {
     "fallacy_name": "Overgeneralization",
-    "question": "A student fails one math test and concludes, 'I'm just bad at math.' This is...",
+    "question": "A student fails one math test and concludes, 'I'm just bad at math.'",
     "correct_answer": "Overgeneralization"
   },
   {
     "fallacy_name": "Overgeneralization",
-    "question": "A person meets a friendly dog and concludes that all dogs of that breed are friendly. This is an example of...",
+    "question": "A person meets a friendly dog and concludes that all dogs of that breed are friendly.",
     "correct_answer": "Overgeneralization"
   },
   {
     "fallacy_name": "Appeal to Emotion",
-    "question": "Someone argues, 'I don't care what the experts say, I just feel in my gut that this is the right decision.' This is an example of...",
+    "question": "Someone argues, 'I don't care what the experts say, I just feel in my gut that this is the right decision.'",
     "correct_answer": "Appeal to Emotion"
   },
   {
     "fallacy_name": "Appeal to Emotion",
-    "question": "A person dismisses a scientific study because the conclusion makes them feel uncomfortable. This is...",
+    "question": "A person dismisses a scientific study because the conclusion makes them feel uncomfortable.",
     "correct_answer": "Appeal to Emotion"
   },
   {
     "fallacy_name": "Appeal to Emotion",
-    "question": "A jury member decides a defendant is guilty based on a 'bad feeling' they get from them, rather than the evidence presented. This is an example of...",
+    "question": "A jury member decides a defendant is guilty based on a 'bad feeling' they get from them, rather than the evidence presented.",
     "correct_answer": "Appeal to Emotion"
   },
   {
     "fallacy_name": "False Dilemma",
-    "question": "A politician tells voters, 'You can either support my plan to fix the economy, or you can watch the country fall into ruin.' This is an example of...",
+    "question": "A politician tells voters, 'You can either support my plan to fix the economy, or you can watch the country fall into ruin.'",
     "correct_answer": "False Dilemma"
   },
   {
     "fallacy_name": "False Dilemma",
-    "question": "A friend says to another, 'You're either my best friend, or you're my enemy.' This is...",
+    "question": "A friend says to another, 'You're either my best friend, or you're my enemy.'",
     "correct_answer": "False Dilemma"
   },
   {
     "fallacy_name": "False Dilemma",
-    "question": "A company tells its employees, 'You can either work overtime this weekend, or you're not a dedicated member of the team.' This is an example of...",
+    "question": "A company tells its employees, 'You can either work overtime this weekend, or you're not a dedicated member of the team.'",
     "correct_answer": "False Dilemma"
   },
   {
     "fallacy_name": "Appeal to Ignorance",
-    "question": "The seller insists the amulet works; after all, no one has proven it doesn't. This is an example of...",
+    "question": "The seller insists the amulet works; after all, no one has proven it doesn't.",
     "correct_answer": "Appeal to Ignorance"
   },
   {
     "fallacy_name": "Appeal to Ignorance",
-    "question": "A person claims that a certain herbal remedy cures cancer. When asked for proof, they say, 'No one has ever proven that it *doesn't* work.' This is...",
+    "question": "A person claims that a certain herbal remedy cures cancer. When asked for proof, they say, 'No one has ever proven that it doesn't work.'",
     "correct_answer": "Appeal to Ignorance"
   },
   {
     "fallacy_name": "Appeal to Ignorance",
-    "question": "A conspiracy theorist argues that a secret society controls the world. When asked for evidence, they say, 'The fact that there's no evidence is proof of how well they cover their tracks.' This is an example of...",
+    "question": "A conspiracy theorist argues that a secret society controls the world. When asked for evidence, they say, 'The fact that there's no evidence is proof of how well they cover their tracks.'",
     "correct_answer": "Appeal to Ignorance"
   },
   {
     "fallacy_name": "Sunk-Cost Fallacy",
-    "question": "Someone continues to pour money into a failing business, saying, 'I've already invested so much, I can't give up now.' This is an example of...",
+    "question": "Someone continues to pour money into a failing business, saying, 'I've already invested so much, I can't give up now.'",
     "correct_answer": "Sunk-Cost Fallacy"
   },
   {
     "fallacy_name": "Sunk-Cost Fallacy",
-    "question": "A person finishes a movie they are not enjoying because they 'already paid for the ticket.' This is...",
+    "question": "A person finishes a movie they are not enjoying because they 'already paid for the ticket.'",
     "correct_answer": "Sunk-Cost Fallacy"
   },
   {
     "fallacy_name": "Sunk-Cost Fallacy",
-    "question": "A student continues to pursue a major they dislike because they have 'already completed so many of the required courses.' This is an example of...",
+    "question": "A student continues to pursue a major they dislike because they have 'already completed so many of the required courses.'",
     "correct_answer": "Sunk-Cost Fallacy"
   },
   {
     "fallacy_name": "Nirvana Fallacy",
-    "question": "Someone argues against installing solar panels because they 'don't work on cloudy days,' ignoring the fact that they still significantly reduce electricity consumption. This is an example of...",
+    "question": "Someone argues against installing solar panels because they 'don't work on cloudy days,' ignoring the fact that they still significantly reduce electricity consumption.",
     "correct_answer": "Nirvana Fallacy"
   },
   {
     "fallacy_name": "Nirvana Fallacy",
-    "question": "A runner dismisses her new training plan because it 'only' gets her 80 percent of the way to her goal, and nothing short of perfect counts. This is...",
+    "question": "A runner dismisses her new training plan because it 'only' gets her 80 percent of the way to her goal, and nothing short of perfect counts.",
     "correct_answer": "Nirvana Fallacy"
   },
   {
     "fallacy_name": "Nirvana Fallacy",
-    "question": "A city council votes against a plan to build a new homeless shelter because it 'won't solve the entire homelessness problem.' This is an example of...",
+    "question": "A city council votes against a plan to build a new homeless shelter because it 'won't solve the entire homelessness problem.'",
     "correct_answer": "Nirvana Fallacy"
   },
   {
     "fallacy_name": "Begging the Question",
-    "question": "An advertisement claims, 'Our new product is the best on the market because no other product is better.' This is an example of...",
+    "question": "An advertisement claims, 'Our new product is the best on the market because no other product is better.'",
     "correct_answer": "Begging the Question"
   },
   {
     "fallacy_name": "Begging the Question",
-    "question": "Someone argues, 'Supernatural phenomena exist because I have had experiences that can only be described as supernatural.' This is...",
+    "question": "Someone argues, 'Supernatural phenomena exist because I have had experiences that can only be described as supernatural.'",
     "correct_answer": "Begging the Question"
   },
   {
     "fallacy_name": "Begging the Question",
-    "question": "A person says, 'I'm right because I'm never wrong.' This is an example of...",
+    "question": "A person says, 'I'm right because I'm never wrong.'",
     "correct_answer": "Begging the Question"
   },
   {
     "fallacy_name": "Denying the Antecedent",
-    "question": "If the oven is on, the kitchen is warm. The oven is not on. Therefore, the kitchen is not warm. This is an example of...",
+    "question": "If the oven is on, the kitchen is warm. The oven is not on. Therefore, the kitchen is not warm.",
     "correct_answer": "Denying the Antecedent"
   },
   {
     "fallacy_name": "Denying the Antecedent",
-    "question": "If you have a driver's license, you are over 16 years old. You do not have a driver's license. Therefore, you are not over 16 years old. This is...",
+    "question": "If you have a driver's license, you are over 16 years old. You do not have a driver's license. Therefore, you are not over 16 years old.",
     "correct_answer": "Denying the Antecedent"
   },
   {
     "fallacy_name": "Denying the Antecedent",
-    "question": "If a car is out of gas, it will not start. This car is not out of gas. Therefore, it will start. This is an example of...",
+    "question": "If a car is out of gas, it will not start. This car is not out of gas. Therefore, it will start.",
     "correct_answer": "Denying the Antecedent"
   },
   {
     "fallacy_name": "Definist Fallacy",
-    "question": "A pundit opens the debate: 'By patriotism I mean never questioning your government, so every critic is, by definition, unpatriotic.' This is an example of...",
+    "question": "A pundit opens the debate: 'By patriotism I mean never questioning your government, so every critic is, by definition, unpatriotic.'",
     "correct_answer": "Definist Fallacy"
   },
   {
     "fallacy_name": "Definist Fallacy",
-    "question": "A critic opens her review: 'By overrated I mean any movie others like more than I do, so every popular film is, by definition, overrated.' This is...",
+    "question": "A critic opens her review: 'By overrated I mean any movie others like more than I do, so every popular film is, by definition, overrated.'",
     "correct_answer": "Definist Fallacy"
   },
   {
     "fallacy_name": "Definist Fallacy",
-    "question": "A company claims its product is 'healthy' because it defines 'healthy' as 'containing at least one vitamin,' even if the product is also full of sugar. This is an example of...",
+    "question": "A company claims its product is 'healthy' because it defines 'healthy' as 'containing at least one vitamin,' even if the product is also full of sugar.",
     "correct_answer": "Definist Fallacy"
   },
   {
     "fallacy_name": "Affirming the Consequent",
-    "question": "If the dog is scared, it barks. The dog is barking. Therefore, the dog is scared. This is an example of...",
+    "question": "If the dog is scared, it barks. The dog is barking. Therefore, the dog is scared.",
     "correct_answer": "Affirming the Consequent"
   },
   {
     "fallacy_name": "Affirming the Consequent",
-    "question": "If the factory siren sounds, the workers go home. The workers went home, so the siren must have sounded. This is...",
+    "question": "If the factory siren sounds, the workers go home. The workers went home, so the siren must have sounded.",
     "correct_answer": "Affirming the Consequent"
   },
   {
     "fallacy_name": "Affirming the Consequent",
-    "question": "All dogs are mammals. My pet is a mammal. Therefore, my pet is a dog. This is an example of...",
+    "question": "If a phone's battery is dead, its screen is black. My phone's screen is black. Therefore, its battery is dead.",
     "correct_answer": "Affirming the Consequent"
   },
   {
     "fallacy_name": "Fallacy Fallacy",
-    "question": "Someone presents a flawed argument for why we should eat healthy. Another person replies, 'Your argument is fallacious, therefore, eating healthy is a bad idea.' This is an example of...",
+    "question": "Someone presents a flawed argument for why we should eat healthy. Another person replies, 'Your argument is fallacious, therefore, eating healthy is a bad idea.'",
     "correct_answer": "Fallacy Fallacy"
   },
   {
     "fallacy_name": "Fallacy Fallacy",
-    "question": "A person makes a poor argument for why a certain movie is good. Their friend says, 'That's a terrible argument, so the movie must be bad.' This is...",
+    "question": "A person makes a poor argument for why a certain movie is good. Their friend says, 'That's a terrible argument, so the movie must be bad.'",
     "correct_answer": "Fallacy Fallacy"
   },
   {
     "fallacy_name": "Fallacy Fallacy",
-    "question": "A political candidate makes a fallacious argument for a new policy. An opponent says, 'His argument is full of holes, so the policy itself must be a disaster.' This is an example of...",
+    "question": "A political candidate makes a fallacious argument for a new policy. An opponent says, 'His argument is full of holes, so the policy itself must be a disaster.'",
     "correct_answer": "Fallacy Fallacy"
   },
   {
     "fallacy_name": "Equivocation",
-    "question": "An art teacher says a good artist can draw a crowd. The student sketches a stadium full of faces and claims the requirement is met. This is an example of...",
+    "question": "An art teacher says a good artist can draw a crowd. The student sketches a stadium full of faces and claims the requirement is met.",
     "correct_answer": "Equivocation"
   },
   {
     "fallacy_name": "Equivocation",
-    "question": "A person says, 'The priest told me I should have faith. I have faith that my favorite team will win the championship. Therefore, the priest wants me to believe my team will win.' This is...",
+    "question": "A person says, 'The priest told me I should have faith. I have faith that my favorite team will win the championship. Therefore, the priest wants me to believe my team will win.'",
     "correct_answer": "Equivocation"
   },
   {
     "fallacy_name": "Equivocation",
-    "question": "A student is asked to write a paper on a famous author. They write a paper about the author's childhood, and when the teacher says it's not what they asked for, the student says, 'You said to write about the author, and their childhood is part of their life.' This is an example of...",
+    "question": "A caller tells a radio host, 'Scientists call gravity a theory. A theory is just a guess. So gravity is just a guess.'",
     "correct_answer": "Equivocation"
   },
   {
     "fallacy_name": "Continuum Fallacy",
-    "question": "Someone argues that since we can't pinpoint the exact moment a person becomes 'old,' the concept of 'old age' is meaningless. This is an example of...",
+    "question": "Someone argues that since we can't pinpoint the exact moment a person becomes 'old,' the concept of 'old age' is meaningless.",
     "correct_answer": "Continuum Fallacy"
   },
   {
     "fallacy_name": "Continuum Fallacy",
-    "question": "A person argues that since there is no clear line between 'rich' and 'poor,' there is no real difference between the two. This is...",
+    "question": "A person argues that since there is no clear line between 'rich' and 'poor,' there is no real difference between the two.",
     "correct_answer": "Continuum Fallacy"
   },
   {
     "fallacy_name": "Continuum Fallacy",
-    "question": "A student argues that since one missed class won't make them fail, and two missed classes won't make them fail, then they can miss as many classes as they want and never fail. This is an example of...",
+    "question": "A student argues that since one missed class won't make them fail, and two missed classes won't make them fail, then they can miss as many classes as they want and never fail.",
     "correct_answer": "Continuum Fallacy"
   },
   {
     "fallacy_name": "Fallacy of Composition",
-    "question": "Each brick in this wall is light, therefore, the wall is light. This is an example of...",
+    "question": "Each brick in this wall is light, therefore, the wall is light.",
     "correct_answer": "Fallacy of Composition"
   },
   {
     "fallacy_name": "Fallacy of Composition",
-    "question": "The band's musicians are each famous, so the band itself must be world-famous. This is...",
+    "question": "The band's musicians are each famous, so the band itself must be world-famous.",
     "correct_answer": "Fallacy of Composition"
   },
   {
     "fallacy_name": "Fallacy of Composition",
-    "question": "A car is made of lightweight parts, therefore, the car is lightweight. This is an example of...",
+    "question": "A car is made of lightweight parts, therefore, the car is lightweight.",
     "correct_answer": "Fallacy of Composition"
   },
   {
     "fallacy_name": "Slippery Slope",
-    "question": "The student council proposes adding one more vending machine. A teacher responds, 'First it's vending machines, then it's a soda empire in every hallway, and within two years this school will exist only to sell snacks.' This is an example of...",
+    "question": "The student council proposes adding one more vending machine. A teacher responds, 'First it's vending machines, then it's a soda empire in every hallway, and within two years this school will exist only to sell snacks.'",
     "correct_answer": "Slippery Slope"
   },
   {
     "fallacy_name": "Slippery Slope",
-    "question": "A city council approves painting one new bike lane. A local columnist warns, 'This is how it starts. Soon cars will be banned entirely and nobody will be able to drive to work.' This is an example of...",
+    "question": "A city council approves painting one new bike lane. A local columnist warns, 'This is how it starts. Soon cars will be banned entirely and nobody will be able to drive to work.'",
     "correct_answer": "Slippery Slope"
   },
   {
     "fallacy_name": "Slippery Slope",
-    "question": "A gamer's parents consider limiting gaming to one hour on school nights. He argues, 'If you cut me to one hour today, next month it'll be zero, and then you'll be selling my console.' This is an example of...",
+    "question": "A gamer's parents consider limiting gaming to one hour on school nights. He argues, 'If you cut me to one hour today, next month it'll be zero, and then you'll be selling my console.'",
     "correct_answer": "Slippery Slope"
   },
   {
     "fallacy_name": "Appeal to Fear",
-    "question": "A home security ad shows a masked figure lurking outside a window while a narrator says, 'This could be your house tonight. Call now.' Instead of explaining the product, the ad persuades with...",
+    "question": "A home security ad shows a masked figure lurking outside a window while a narrator says, 'This could be your house tonight. Call now.' The ad never explains the product.",
     "correct_answer": "Appeal to Fear"
   },
   {
     "fallacy_name": "Appeal to Fear",
-    "question": "A class president candidate ends every speech with, 'Vote for me, or watch this school spiral into chaos.' The candidate is relying on...",
+    "question": "A class president candidate ends every speech with, 'Vote for me, or watch this school spiral into chaos.'",
     "correct_answer": "Appeal to Fear"
   },
   {
     "fallacy_name": "Appeal to Fear",
-    "question": "An email warns, 'Your files WILL be encrypted by hackers unless you download our protector immediately,' and never explains what the product actually does. The email's persuasion is...",
+    "question": "An email warns, 'Your files WILL be encrypted by hackers unless you download our protector immediately,' and never explains what the product actually does.",
     "correct_answer": "Appeal to Fear"
   },
   {
     "fallacy_name": "Argument to Moderation",
-    "question": "One historian says a battle took place in 1815, another says 1850. A student concludes, 'The truth is in the middle, so it happened around 1832.' This is an example of...",
+    "question": "One historian says a battle took place in 1815, another says 1850. A student concludes, 'The truth is in the middle, so it happened around 1832.'",
     "correct_answer": "Argument to Moderation"
   },
   {
     "fallacy_name": "Argument to Moderation",
-    "question": "Two fans argue over whether the movie's ending is happy or tragic. A critic who has not seen it says, 'It was probably half happy, half tragic.' This is an example of...",
+    "question": "Two fans argue over whether the movie's ending is happy or tragic. A critic who has not seen it says, 'It was probably half happy, half tragic.'",
     "correct_answer": "Argument to Moderation"
   },
   {
     "fallacy_name": "Argument to Moderation",
-    "question": "A chef says the soup needs no salt. A customer says it needs a whole cup. A judge, without tasting it, declares, 'The answer is half a cup.' The judge committed...",
+    "question": "A chef says the soup needs no salt. A customer says it needs a whole cup. A judge, without tasting it, declares, 'The answer is half a cup.'",
     "correct_answer": "Argument to Moderation"
   },
   {
     "fallacy_name": "Post Hoc",
-    "question": "A soccer player switched to orange laces last month and his scoring improved right away. He announces, 'The laces made the difference.' This is an example of...",
+    "question": "A soccer player switched to orange laces last month and his scoring improved right away. He announces, 'The laces made the difference.'",
     "correct_answer": "Post Hoc"
   },
   {
     "fallacy_name": "Post Hoc",
-    "question": "Every time Maya washes her car, it rains the next day. She concludes, 'My car washes cause rain.' This is an example of...",
+    "question": "Every time Maya washes her car, it rains the next day. She concludes, 'My car washes cause rain.'",
     "correct_answer": "Post Hoc"
   },
   {
     "fallacy_name": "Post Hoc",
-    "question": "The school installed new clocks on Monday and test scores rose on Friday. The principal announces, 'The clocks clearly raised our scores.' This is an example of...",
+    "question": "The school installed new clocks on Monday and test scores rose on Friday. The principal announces, 'The clocks clearly raised our scores.'",
     "correct_answer": "Post Hoc"
   },
   {
     "fallacy_name": "Loaded Question",
-    "question": "A reporter asks a mayor, 'Why do you keep ignoring the city's housing crisis?' The mayor has actually pushed three housing bills. The question is an example of...",
+    "question": "A reporter asks a mayor, 'Why do you keep ignoring the city's housing crisis?' The mayor has actually pushed three housing bills.",
     "correct_answer": "Loaded Question"
   },
   {
     "fallacy_name": "Loaded Question",
-    "question": "'Have you stopped leaving your trash in my locker?' a student demands of a classmate, who cannot answer yes or no without sounding guilty. This is an example of...",
+    "question": "'Have you stopped leaving your trash in my locker?' a student demands of a classmate, who cannot answer yes or no without sounding guilty.",
     "correct_answer": "Loaded Question"
   },
   {
     "fallacy_name": "Loaded Question",
-    "question": "During a debate, one candidate asks the other, 'So when did you decide you were completely out of touch with voters?' This is an example of...",
+    "question": "During a debate, one candidate asks the other, 'So when did you decide you were completely out of touch with voters?'",
     "correct_answer": "Loaded Question"
   },
   {
     "fallacy_name": "Guilt by Association",
-    "question": "'You like pineapple on pizza? The math team captain likes it too, and everyone knows the math team cheats.' The speaker's reasoning is an example of...",
+    "question": "'You like pineapple on pizza? The math team captain likes it too, and everyone knows the math team cheats.'",
     "correct_answer": "Guilt by Association"
   },
   {
     "fallacy_name": "Guilt by Association",
-    "question": "A company rejects a job applicant because one of her references once attended school with a famous fraudster. The company is committing...",
+    "question": "A company rejects a job applicant because one of her references once attended school with a famous fraudster.",
     "correct_answer": "Guilt by Association"
   },
   {
     "fallacy_name": "Guilt by Association",
-    "question": "'That charity can't be trustworthy, since a rock star everyone distrusts donated to it.' This dismissal is an example of...",
+    "question": "'That charity can't be trustworthy, since a rock star everyone distrusts donated to it.'",
     "correct_answer": "Guilt by Association"
   },
   {
     "fallacy_name": "Motte-and-Bailey",
-    "question": "A coach promises, 'My program turns anyone into an athlete.' Pressed, he says, 'I only meant regular exercise helps.' This is an example of...",
+    "question": "A coach promises, 'My program turns anyone into an athlete.' Pressed, he says, 'I only meant regular exercise helps.'",
     "correct_answer": "Motte-and-Bailey"
   },
   {
     "fallacy_name": "Motte-and-Bailey",
-    "question": "A streamer claims, 'My method guarantees you'll go pro.' When viewers demand proof, he says, 'I just meant practicing helps a little.' This is an example of...",
+    "question": "A streamer claims, 'My method guarantees you'll go pro.' When viewers demand proof, he says, 'I just meant practicing helps a little.'",
     "correct_answer": "Motte-and-Bailey"
   },
   {
     "fallacy_name": "Motte-and-Bailey",
-    "question": "An ad declares, 'This drink cures tiredness.' When regulators complain, the company says, 'We only meant it contains caffeine, which reduces drowsiness.' The switch is an example of...",
+    "question": "An ad declares, 'This drink cures tiredness.' When regulators complain, the company says, 'We only meant it contains caffeine, which reduces drowsiness.'",
     "correct_answer": "Motte-and-Bailey"
   },
   {
     "fallacy_name": "Appeal to AI Authority",
-    "question": "'The chatbot says this crypto coin will 10x, so I'm investing my savings.' Being convinced purely because an AI said so is an example of...",
+    "question": "'The chatbot says this crypto coin will 10x, so I'm investing my savings.'",
     "correct_answer": "Appeal to AI Authority"
   },
   {
     "fallacy_name": "Appeal to AI Authority",
-    "question": "A student submits an essay and tells the teacher, 'It must be accurate, because an AI wrote it.' This reasoning is an example of...",
+    "question": "A student submits an essay and tells the teacher, 'It must be accurate, because an AI wrote it.'",
     "correct_answer": "Appeal to AI Authority"
   },
   {
     "fallacy_name": "Appeal to AI Authority",
-    "question": "'The recommendation algorithm promoted this news story, so it must be the most important story today.' This is an example of...",
+    "question": "'The recommendation algorithm promoted this news story, so it must be the most important story today.'",
     "correct_answer": "Appeal to AI Authority"
   },
   {
     "fallacy_name": "Manufactured Consensus",
-    "question": "A product collects 5,000 five-star reviews in two days, all written in the same style by accounts created the same week. Believing 'everyone loves it' is falling for...",
+    "question": "A product collects 5,000 five-star reviews in two days, all written in the same style by accounts created the same week. A shopper concludes, 'Everyone loves it.'",
     "correct_answer": "Manufactured Consensus"
   },
   {
     "fallacy_name": "Manufactured Consensus",
-    "question": "A political group pays hundreds of accounts to post identical praise online, creating the look of massive support. Counting those posts as real support is an example of...",
+    "question": "A political group pays hundreds of accounts to post identical praise online, creating the look of massive support. A voter counts those posts as real support.",
     "correct_answer": "Manufactured Consensus"
   },
   {
     "fallacy_name": "Manufactured Consensus",
-    "question": "A restaurant's 'number one in the city!' banner comes from reviews its own staff wrote. Believing the banner is an example of...",
+    "question": "A restaurant's 'number one in the city!' banner comes from reviews its own staff wrote. A tourist takes the banner as proof.",
     "correct_answer": "Manufactured Consensus"
   },
   {
     "fallacy_name": "Fallacy of Division",
-    "question": "The orchestra has performed in 40 countries, so its newest violinist must have performed in 40 countries. This is an example of...",
+    "question": "The orchestra has performed in 40 countries, so its newest violinist must have performed in 40 countries.",
     "correct_answer": "Fallacy of Division"
   },
   {
     "fallacy_name": "Fallacy of Division",
-    "question": "'The orchestra is world-famous, so every musician in it must be world-famous.' This is an example of...",
+    "question": "'The orchestra is world-famous, so every musician in it must be world-famous.'",
     "correct_answer": "Fallacy of Division"
   },
   {
     "fallacy_name": "Fallacy of Division",
-    "question": "'The choir sounds heavenly, so its newest member must be a heavenly singer too.' This is an example of...",
+    "question": "'The choir sounds heavenly, so its newest member must be a heavenly singer too.'",
     "correct_answer": "Fallacy of Division"
   }
 ]

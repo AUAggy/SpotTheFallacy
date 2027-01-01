@@ -9,7 +9,7 @@
   },
   {
     "name": "Straw Man",
-    "description": "Misrepresenting someone's argument to make it easier to attack. This involves substituting a person's actual position or argument with a distorted, exaggerated, or misrepresented version of the position of the argument.",
+    "description": "Misrepresenting someone's argument to make it easier to attack. The person's real position is swapped for a distorted or exaggerated one.",
     "examples": [
       "You claim to like cats, so you must hate puppies and want all dogs to be banned.",
       "Person A: 'I think we should increase funding for public schools.' Person B: 'So you're saying we should just throw money at a broken system and neglect all other public services? That's absurd.'"
@@ -27,7 +27,7 @@
     "name": "No True Scotsman",
     "description": "A way of reinterpreting evidence in order to prevent the refutation of one's position. An arguer attempts to protect their universal generalization from a counterexample by simply excluding the counterexample.",
     "examples": [
-      "Angus: 'No Scotsman puts sugar on his porridge.' Lachlan: 'But my uncle is a Scotsman and he puts sugar on his porridge.' Angus: 'Ah, but no *true* Scotsman puts sugar on his porridge.'",
+      "Angus: 'No Scotsman puts sugar on his porridge.' Lachlan: 'But my uncle is a Scotsman and he puts sugar on his porridge.' Angus: 'Ah, but no true Scotsman puts sugar on his porridge.'",
       "No gamer plays on a phone. 'But I game on my phone daily.' Then you are no gamer."
     ]
   },
@@ -227,7 +227,7 @@
     "name": "Affirming the Consequent",
     "description": "A formal fallacy of inferring the converse from the original statement. It is committed by reasoning in the form: If P, then Q. Therefore, if Q, then P.",
     "examples": [
-      "All Parisians live in France, so all French must be Parisians.",
+      "If you live in Paris, you live in France. She lives in France, so she must live in Paris.",
       "If you have the flu, you have a sore throat. You have a sore throat, so you must have the flu."
     ]
   },
@@ -323,8 +323,8 @@
     "name": "Appeal to AI Authority",
     "description": "Treating an answer as true just because an AI tool produced it, without checking whether the tool is reliable for that question. A modern appeal to authority where the cited expert is a tool.",
     "examples": [
-      "The chatbot said this stock will triple, so it must be a good investment.",
-      "My essay must be correct because an AI wrote it."
+      "The AI translator says this word is polite, so it's going on the wedding card.",
+      "The AI app says this mushroom is safe, so dinner is sorted."
     ]
   },
   {
@@ -340,7 +340,7 @@
     "description": "Assuming that whatever is true of a whole must also be true of each of its parts.",
     "examples": [
       "The airplane weighs 400 tons, so every bolt must weigh 400 tons.",
-      "The team is unbeatable, so the newest substitute must be unbeatable too."
+      "Great cake. I bet the baking soda tastes amazing on its own."
     ]
   }
 ]

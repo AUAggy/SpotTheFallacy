@@ -105,7 +105,7 @@ describe("importProgress validation (behaviour 5)", () => {
     expect(accepted).toBe(true);
 
     const progress = api!.progress;
-    expect(progress.schemaVersion).toBe(4);
+    expect(progress.schemaVersion).toBe(5);
     expect(progress).not.toHaveProperty("currentDifficulty");
     expect(progress).not.toHaveProperty("recentResults");
     expect(progress).not.toHaveProperty("consecutiveCorrect");
@@ -114,19 +114,19 @@ describe("importProgress validation (behaviour 5)", () => {
     expect(progress.correctStreak).toBe(3);
     expect(progress.fallacyStats["Black & White"]).toBeUndefined();
     expect(progress.fallacyStats["False Dilemma"].totalSeen).toBe(5);
-    expect(progress.preferences).not.toHaveProperty("theme");
-    expect(progress.preferences.showOnboarding).toBe(false);
+    expect(progress).not.toHaveProperty("preferences");
+    expect(progress).not.toHaveProperty("isFirstTime");
   });
 });
 
-describe("schema v4 load (behaviour 8)", () => {
-  it("cleans legacy keys on load, keeps the carried-over streak, reports schema 4", () => {
+describe("schema load (behaviour 8)", () => {
+  it("cleans legacy keys on load, keeps the carried-over streak, reports the current schema", () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(legacyBlob()));
 
     renderStore();
 
     const progress = api!.progress;
-    expect(progress.schemaVersion).toBe(4);
+    expect(progress.schemaVersion).toBe(5);
     expect(progress).not.toHaveProperty("currentDifficulty");
     expect(progress).not.toHaveProperty("consecutiveCorrect");
     expect(progress).not.toHaveProperty("recentResults");
@@ -135,7 +135,7 @@ describe("schema v4 load (behaviour 8)", () => {
     expect(progress.correctStreak).toBe(3);
     expect(progress.fallacyStats["Black & White"]).toBeUndefined();
     expect(progress.fallacyStats["False Dilemma"].totalSeen).toBe(5);
-    expect(progress.preferences).not.toHaveProperty("theme");
+    expect(progress).not.toHaveProperty("preferences");
   });
 });
 
@@ -197,5 +197,40 @@ describe("daily result invariant (behaviour 4, data layer)", () => {
     expect(entries).toHaveLength(1);
     expect(entries[0].score).toBe(3);
     expect(api!.progress.daily.lastPlayedDate).toBe("2024-05-05");
+  });
+});
+
+describe("damaged progress", () => {
+  it("replaces fields of the wrong type with defaults, on load and on import", () => {
+    const damaged = JSON.stringify({
+      fallacyStats: { "Ad Hominem": null, "Straw Man": { totalSeen: "9", attempts: null } },
+      daily: null, streak: 7, sessionHistory: [null, 3], totalQuestionsAnswered: "many",
+    });
+    localStorage.setItem(STORAGE_KEY, damaged);
+    renderStore();
+    act(() => void api!.importProgress(damaged));
+    act(() => api!.recordAnswer("Straw Man", true, 1));
+
+    expect(api!.progress.daily).toEqual({ lastPlayedDate: null, history: [] });
+    expect(api!.progress.streak.current).toBe(0);
+    expect(api!.progress.sessionHistory).toEqual([]);
+    expect(api!.progress.totalQuestionsAnswered).toBe(1);
+    expect(api!.progress.fallacyStats["Straw Man"].attempts).toEqual([1]);
+  });
+});
+
+describe("mastery", () => {
+  it("needs three first-try answers, not one lucky click", () => {
+    renderStore();
+    const mastered = () => api!.getMasteredFallacies().map(f => f.name);
+
+    act(() => api!.recordAnswer("Ad Hominem", true, 1));
+    act(() => api!.recordAnswer("Ad Hominem", true, 1));
+    expect(mastered()).toEqual([]);
+    expect(api!.progress.lastMasteryUp).toBeNull();
+
+    act(() => api!.recordAnswer("Ad Hominem", true, 1));
+    expect(mastered()).toEqual(["Ad Hominem"]);
+    expect(api!.progress.lastMasteryUp).toBe("Ad Hominem");
   });
 });

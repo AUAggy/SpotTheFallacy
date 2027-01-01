@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 import { ProgressProvider, useProgress } from "@/hooks/useProgress";
-import { useLearningEngine } from "@/hooks/useLearningEngine";
+import { hashSeed, useLearningEngine } from "@/hooks/useLearningEngine";
 import { TrainingSession } from "@/components/training/TrainingSession";
 import { StatsDashboard } from "@/components/stats/StatsDashboard";
 import { enhancedQuestions } from "@/data/enhancedData";
@@ -39,7 +39,7 @@ function continueButton(): HTMLElement {
 async function advanceThroughFeedback() {
   fireEvent.click(continueButton());
   await waitFor(() =>
-    expect(screen.queryByText(/Excellent! First try!/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Right, first try/i)).not.toBeInTheDocument()
   );
 }
 
@@ -65,21 +65,21 @@ describe("Feynman prompt cadence (behaviour 1, integration)", () => {
     // Answer 1
     await findQuestionOnScreen();
     clickCorrectAnswer();
-    await screen.findByText(/Excellent! First try!/i);
-    expect(screen.queryByText(/Feynman Challenge/i)).not.toBeInTheDocument();
+    await screen.findByText(/Right, first try/i);
+    expect(screen.queryByText(/Now explain it/i)).not.toBeInTheDocument();
     await advanceThroughFeedback();
 
     // Answer 2
     await findQuestionOnScreen();
     clickCorrectAnswer();
-    await screen.findByText(/Excellent! First try!/i);
-    expect(screen.queryByText(/Feynman Challenge/i)).not.toBeInTheDocument();
+    await screen.findByText(/Right, first try/i);
+    expect(screen.queryByText(/Now explain it/i)).not.toBeInTheDocument();
     await advanceThroughFeedback();
 
     // Answer 3 is where the reflective prompt belongs
     await findQuestionOnScreen();
     clickCorrectAnswer();
-    await screen.findByText(/Feynman Challenge/i);
+    await screen.findByText(/Now explain it/i);
   });
 });
 
@@ -141,11 +141,11 @@ describe("Quick Round restart (behaviour 3)", () => {
     for (let i = 0; i < 3; i++) {
       await findQuestionOnScreen();
       clickCorrectAnswer();
-      await screen.findByText(/Excellent! First try!/i);
+      await screen.findByText(/Right, first try/i);
       await advanceThroughFeedback();
     }
 
-    fireEvent.click(await screen.findByRole("button", { name: /Train Again/i }));
+    fireEvent.click(await screen.findByRole("button", { name: /Go again/i }));
 
     await waitFor(() => expect(screen.getByText("1 / 3")).toBeInTheDocument());
     expect(screen.queryByText("1 / 10")).not.toBeInTheDocument();
@@ -165,12 +165,12 @@ describe("Daily Challenge lock (behaviour 4, UI)", () => {
     for (let i = 0; i < 5; i++) {
       await findQuestionOnScreen();
       clickCorrectAnswer();
-      await screen.findByText(/Excellent! First try!/i);
+      await screen.findByText(/Right, first try/i);
       await advanceThroughFeedback();
     }
 
-    await screen.findByText(/Daily Challenge/i);
-    expect(screen.queryByRole("button", { name: /Train Again/i })).not.toBeInTheDocument();
+    await screen.findByTestId("summary");
+    expect(screen.queryByRole("button", { name: /Go again/i })).not.toBeInTheDocument();
     expect(screen.getByText(/That was today/i)).toBeInTheDocument();
 
     const today = new Date().toISOString().slice(0, 10);
@@ -252,32 +252,90 @@ describe("weak spots (behaviour 7)", () => {
     }
   });
 
-  it("surfaces a retry-correct as a struggle in the stats dashboard", () => {
-    let progressApi: ReturnType<typeof useProgress> | null = null;
-    function ProgressApiHarness() {
-      progressApi = useProgress();
-      return null;
+  it("surfaces a retry-correct under Practice these next", () => {
+    function Harness() {
+      const { recordAnswer } = useProgress();
+      useEffect(() => recordAnswer(WEAK, true, 2), [recordAnswer]);
+      return <StatsDashboard onPractice={noop} />;
     }
+    render(<ProgressProvider><Harness /></ProgressProvider>);
 
+    const section = screen.getByText("Practice these next").parentElement!;
+    expect(section).toHaveTextContent(WEAK);
+  });
+});
+
+describe("honest scoring", () => {
+  it("scores first tries, and names what to focus on, when every question is missed first", async () => {
     render(
       <ProgressProvider>
-        <ProgressApiHarness />
+        <TrainingSession mode="training" questionCount={3} onExit={noop} />
       </ProgressProvider>
     );
 
-    act(() => {
-      progressApi!.recordAnswer(WEAK, true, 2);
-    });
+    for (let i = 0; i < 3; i++) {
+      const question = await findQuestionOnScreen();
+      const wrong = question.options.find(o => o !== question.correct_answer)!;
+      fireEvent.click(screen.getByRole("button", { name: wrong }));
+      await screen.findByText(/Not that one/i);
+      clickCorrectAnswer();
+      await screen.findByText(/Right, in 2 tries/i);
+      fireEvent.click(continueButton());
+    }
 
-    render(
-      <StatsDashboard
-        progress={progressApi!.progress}
-        getCategoryMastery={progressApi!.getCategoryMastery}
-        onPracticeFallacies={noop}
-      />
+    const summary = await screen.findByTestId("summary");
+    expect(summary).toHaveTextContent("0/3");
+    expect(summary).toHaveTextContent("Focus next");
+  });
+});
+
+describe("daily seed", () => {
+  it("is different for every day of the year", () => {
+    const days = Array.from({ length: 365 }, (_, i) =>
+      new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10)
     );
+    expect(new Set(days.map(hashSeed)).size).toBe(365);
+  });
+});
 
-    expect(screen.getByText("Common Confusions")).toBeInTheDocument();
-    expect(screen.getAllByText(WEAK).length).toBeGreaterThan(0);
+describe("midnight UTC", () => {
+  it("does not restart a running session", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-04T23:59:00Z") });
+    try {
+      render(
+        <ProgressProvider>
+          <TrainingSession mode="training" onExit={noop} />
+        </ProgressProvider>
+      );
+      await findQuestionOnScreen();
+      clickCorrectAnswer();
+      fireEvent.click(continueButton());
+      await screen.findByText("2 / 10");
+      const question = await findQuestionOnScreen();
+
+      vi.setSystemTime(new Date("2027-01-05T00:01:00Z"));
+      fireEvent.click(screen.getByRole("button", { name: question.options.find(o => o !== question.correct_answer)! }));
+
+      await screen.findByText(/Not that one/i);
+      expect(screen.getByText("2 / 10")).toBeInTheDocument();
+      expect(screen.getByText(question.question)).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe("keyboard", () => {
+  it("ignores number keys held with a modifier", async () => {
+    render(
+      <ProgressProvider>
+        <TrainingSession mode="daily" onExit={noop} />
+      </ProgressProvider>
+    );
+    await findQuestionOnScreen();
+    fireEvent.keyDown(window, { key: "1", metaKey: true });
+    expect(screen.queryByRole("button", { name: /continue/i })).not.toBeInTheDocument();
+    fireEvent.keyDown(window, { key: "1" });
+    expect(await screen.findByRole("button", { name: /continue/i })).toBeInTheDocument();
   });
 });

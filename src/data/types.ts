@@ -20,8 +20,6 @@ export type ContextTag =
   | "School"
   | "Everyday life";
 
-export type Difficulty = 1 | 2 | 3;
-
 export type LearningMode = "training" | "category" | "context" | "challenge" | "daily";
 
 export interface DailyRecord {
@@ -40,9 +38,8 @@ export interface EnhancedFallacy extends Fallacy {
   category: FallacyCategory;
   aliases?: string[];
   zinger?: string;
-  structureDiagram: string;
-  realWorldFrequency: "common" | "moderate" | "rare";
-  keyTerms: string[];
+  /** what is said, the move, the result */
+  pattern: [string, string, string];
   confusedWith: string[];
 }
 
@@ -58,7 +55,6 @@ export interface QuizQuestion {
 export interface EnhancedQuestion extends QuizQuestion {
   options: string[];
   id: string;
-  difficulty: Difficulty;
   contexts: ContextTag[];
   validVersion: string;
   optionExplanations: Record<string, string>;
@@ -81,7 +77,6 @@ export interface UserProgress {
   fallacyStats: Record<string, FallacyStats>;
   sessionHistory: SessionRecord[];
   streak: StreakData;
-  preferences: UserPreferences;
   lastUpdated: number;
   totalQuestionsAnswered: number;
   sessionsCompleted: number;
@@ -93,7 +88,6 @@ export interface UserProgress {
    */
   lastMasteryUp: string | null;
   daily: { lastPlayedDate: string | null; history: DailyRecord[] };
-  isFirstTime: boolean;
 }
 
 export interface SessionRecord {
@@ -109,10 +103,6 @@ export interface StreakData {
   current: number;
   longest: number;
   lastActiveDate: string | null;
-}
-
-export interface UserPreferences {
-  showOnboarding: boolean;
 }
 
 // Session state
@@ -162,21 +152,24 @@ export type MasteryLevel = "master" | "proficient" | "learning" | "unseen";
 export interface MasteryInfo {
   level: MasteryLevel;
   percentage: number;
-  emoji: string;
 }
 
+/** First-try answers needed before a fallacy can count as mastered. */
+export const MASTERY_MIN_FIRST_TRY = 3;
+
+/**
+ * Mastered means 90%+ AND at least three first-try answers, so one lucky
+ * click never counts. This is the only definition of mastery in the app.
+ */
 export function getMasteryInfo(stats: FallacyStats | undefined): MasteryInfo {
   if (!stats || stats.totalSeen === 0) {
-    return { level: "unseen", percentage: 0, emoji: "❓" };
+    return { level: "unseen", percentage: 0 };
   }
-  
+
   const percentage = ((stats.correctFirstTry + stats.correctAfterRetry * 0.5) / stats.totalSeen) * 100;
-  
-  if (percentage >= 90) {
-    return { level: "master", percentage, emoji: "🏆" };
-  } else if (percentage >= 70) {
-    return { level: "proficient", percentage, emoji: "✅" };
-  } else {
-    return { level: "learning", percentage, emoji: "📖" };
+
+  if (percentage >= 90 && stats.correctFirstTry >= MASTERY_MIN_FIRST_TRY) {
+    return { level: "master", percentage };
   }
+  return { level: percentage >= 70 ? "proficient" : "learning", percentage };
 }

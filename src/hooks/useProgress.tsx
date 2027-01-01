@@ -11,13 +11,13 @@ import {
   UserProgress,
   FallacyStats,
   SessionRecord,
-  UserPreferences,
+  DailyRecord,
   getMasteryInfo
 } from "@/data/types";
 import { enhancedFallacies } from "@/data/enhancedData";
 
-const STORAGE_KEY = "fallacy_trainer_progress";
-const SCHEMA_VERSION = 4;
+export const STORAGE_KEY = "fallacy_trainer_progress";
+const SCHEMA_VERSION = 5;
 
 /**
  * Fallacy identity changes (retirements, merges) remap stored stats so
@@ -71,10 +71,6 @@ const defaultStats: FallacyStats = {
   attempts: [],
 };
 
-const defaultPreferences: UserPreferences = {
-  showOnboarding: true,
-};
-
 const defaultProgress: UserProgress = {
   schemaVersion: SCHEMA_VERSION,
   fallacyStats: {},
@@ -84,15 +80,21 @@ const defaultProgress: UserProgress = {
     longest: 0,
     lastActiveDate: null,
   },
-  preferences: defaultPreferences,
   lastUpdated: Date.now(),
   totalQuestionsAnswered: 0,
   sessionsCompleted: 0,
   correctStreak: 0,
   lastMasteryUp: null,
   daily: { lastPlayedDate: null, history: [] },
-  isFirstTime: true,
 };
+
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+const num = (v: unknown, fallback = 0): number =>
+  typeof v === "number" && Number.isFinite(v) ? v : fallback;
+
+const text = (v: unknown): string | null => (typeof v === "string" ? v : null);
 
 /**
  * Accepts a parsed blob only if it carries the one thing that makes it a
@@ -100,61 +102,66 @@ const defaultProgress: UserProgress = {
  * document) is rejected so import cannot silently replace progress with an
  * empty profile while reporting success.
  */
-function looksLikeProgress(value: unknown): value is Partial<UserProgress> {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
-  const stats = (value as Partial<UserProgress>).fallacyStats;
-  return typeof stats === "object" && stats !== null && !Array.isArray(stats);
+function looksLikeProgress(value: unknown): value is Record<string, unknown> {
+  return isRecord(value) && isRecord(value.fallacyStats);
+}
+
+function cleanStats(raw: Record<string, unknown>): Record<string, FallacyStats> {
+  const clean: Record<string, FallacyStats> = {};
+  for (const [name, value] of Object.entries(raw)) {
+    if (!isRecord(value)) continue;
+    clean[name] = {
+      totalSeen: num(value.totalSeen),
+      correctFirstTry: num(value.correctFirstTry),
+      correctAfterRetry: num(value.correctAfterRetry),
+      incorrect: num(value.incorrect),
+      lastSeen: typeof value.lastSeen === "number" ? value.lastSeen : null,
+      attempts: Array.isArray(value.attempts) ? value.attempts.filter(a => typeof a === "number") : [],
+      ...(typeof value.lastAttemptCorrect === "boolean" && { lastAttemptCorrect: value.lastAttemptCorrect }),
+    };
+  }
+  return clean;
 }
 
 /**
- * Bring any historical blob up to the current schema. Used by both load and
- * import, so a restored backup goes through exactly the same migrations as a
- * normal page load.
+ * Bring any historical or damaged blob up to the current schema. Used by both
+ * load and import. Every field is rebuilt by name, so retired keys fall away
+ * and a field of the wrong type becomes its default instead of a blank page.
  */
-function normalizeProgress(input: Partial<UserProgress>): UserProgress {
-  const parsed: Record<string, unknown> = { ...input };
+function normalizeProgress(raw: Record<string, unknown>): UserProgress {
+  const streak = isRecord(raw.streak) ? raw.streak : {};
+  const daily = isRecord(raw.daily) ? raw.daily : {};
 
-  // streak: a gap of more than one day resets the run
+  // a gap of more than one day resets the run
   const today = new Date().toDateString();
   const yesterday = new Date(Date.now() - 86400000).toDateString();
-  const streak = (parsed.streak ?? {}) as Partial<UserProgress["streak"]>;
-  parsed.streak = {
-    current: 0,
-    longest: 0,
-    lastActiveDate: null,
-    ...streak,
-  } as UserProgress["streak"];
-  if (streak.lastActiveDate !== today && streak.lastActiveDate !== yesterday) {
-    (parsed.streak as UserProgress["streak"]).current = 0;
-  }
+  const active = streak.lastActiveDate === today || streak.lastActiveDate === yesterday;
 
-  // v2: consecutiveCorrect and feynmanStreak merged into correctStreak
-  if (parsed.correctStreak === undefined) {
-    parsed.correctStreak = Math.max(
-      (parsed.consecutiveCorrect as number) ?? 0,
-      (parsed.feynmanStreak as number) ?? 0
-    );
-  }
-  delete parsed.consecutiveCorrect;
-  delete parsed.feynmanStreak;
-  // v3: difficulty ladder retired
-  delete parsed.currentDifficulty;
-  delete parsed.recentResults;
-  // v4: question ids are no longer tracked (selection is mastery-weighted)
-  delete parsed.seenQuestionIds;
-  // theme is owned by next-themes, not by this store
-  if (parsed.preferences) {
-    const stored = parsed.preferences as Partial<UserPreferences>;
-    parsed.preferences = { showOnboarding: stored.showOnboarding ?? true };
-  }
-  // never restore a persisted celebration
-  parsed.lastMasteryUp = null;
-
-  // v2: retired and merged fallacies remap onto surviving keys
-  parsed.fallacyStats = migrateFallacyKeys(parsed.fallacyStats as Record<string, FallacyStats>);
-  parsed.schemaVersion = SCHEMA_VERSION;
-
-  return { ...defaultProgress, ...parsed } as UserProgress;
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    fallacyStats: migrateFallacyKeys(cleanStats(raw.fallacyStats as Record<string, unknown>)),
+    sessionHistory: (Array.isArray(raw.sessionHistory) ? raw.sessionHistory : []).filter(
+      (s): s is SessionRecord => isRecord(s) && typeof s.mode === "string" && typeof s.correctFirstTry === "number"
+    ),
+    streak: {
+      current: active ? num(streak.current) : 0,
+      longest: num(streak.longest),
+      lastActiveDate: text(streak.lastActiveDate),
+    },
+    lastUpdated: num(raw.lastUpdated),
+    totalQuestionsAnswered: num(raw.totalQuestionsAnswered),
+    sessionsCompleted: num(raw.sessionsCompleted),
+    // v2 stored this as two separate counters
+    correctStreak: num(raw.correctStreak, Math.max(num(raw.consecutiveCorrect), num(raw.feynmanStreak))),
+    lastMasteryUp: null,
+    daily: {
+      lastPlayedDate: text(daily.lastPlayedDate),
+      history: (Array.isArray(daily.history) ? daily.history : []).filter(
+        (d): d is DailyRecord => isRecord(d) && typeof d.date === "string"
+          && typeof d.score === "number" && typeof d.total === "number"
+      ),
+    },
+  };
 }
 
 function loadProgress(): UserProgress {
@@ -188,7 +195,6 @@ interface ProgressApi {
   recordAnswer: (fallacyName: string, isCorrect: boolean, attempts: number) => void;
   recordSession: (session: Omit<SessionRecord, "date">) => void;
   recordDailyResult: (date: string, score: number, total: number) => void;
-  completeOnboarding: () => void;
   resetProgress: () => void;
   exportProgress: () => string;
   importProgress: (data: string) => boolean;
@@ -252,9 +258,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       newStats.lastAttemptCorrect = isCorrect;
 
       // one-shot celebration marker when a fallacy crosses the mastery line
-      const prevPct = getMasteryInfo(currentStats).percentage;
-      const newPct = getMasteryInfo(newStats).percentage;
-      const lastMasteryUp = prevPct < 90 && newPct >= 90 ? fallacyName : null;
+      const lastMasteryUp =
+        getMasteryInfo(currentStats).level !== "master" && getMasteryInfo(newStats).level === "master"
+          ? fallacyName
+          : null;
 
       return {
         ...prev,
@@ -266,7 +273,6 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         correctStreak: newCorrectStreak,
         lastMasteryUp,
         lastUpdated: Date.now(),
-        isFirstTime: false,
       };
     });
   }, []);
@@ -297,17 +303,6 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         lastUpdated: Date.now(),
       };
     });
-  }, []);
-
-  const completeOnboarding = useCallback(() => {
-    setProgress(prev => ({
-      ...prev,
-      preferences: {
-        ...prev.preferences,
-        showOnboarding: false,
-      },
-      isFirstTime: false,
-    }));
   }, []);
 
   const resetProgress = useCallback(() => {
@@ -356,7 +351,6 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     recordAnswer,
     recordSession,
     recordDailyResult,
-    completeOnboarding,
     resetProgress,
     exportProgress,
     importProgress,
@@ -364,7 +358,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     getCategoryMastery,
   }), [
     progress, updateStreak, recordAnswer, recordSession, recordDailyResult,
-    completeOnboarding, resetProgress, exportProgress, importProgress,
+    resetProgress, exportProgress, importProgress,
     getMasteredFallacies, getCategoryMastery,
   ]);
 

@@ -6,7 +6,7 @@ import { enhancedFallacies, enhancedQuestions } from "@/data/enhancedData";
 /**
  * Copy quality gate: Richard Feynman clarity + correctness, with room for
  * high-schooler-appropriate humor. Machine-checkable rules live here;
- * humor and diagram-vs-fallacy SEMANTICS are judged by the critic agent
+ * humor and pattern-vs-fallacy SEMANTICS are judged by the critic agent
  * (see plans/fallacy-trainer-v2.md, "Copy standard").
  *
  * Word limits are calibrated to current data p100 plus headroom. Tighten
@@ -43,7 +43,7 @@ for (const f of enhancedFallacies) {
   for (const [i, e] of f.examples.entries()) {
     dataCopy.push({ text: e, where: `${f.name}.example[${i}]` });
   }
-  dataCopy.push({ text: f.structureDiagram, where: `${f.name}.structureDiagram` });
+  dataCopy.push({ text: f.pattern.join(" "), where: `${f.name}.pattern` });
 }
 // validVersion is per-question (derived from the fallacy); take one per fallacy
 const validByFallacy = new Map<string, string>();
@@ -198,6 +198,12 @@ describe("copy: Feynman brevity (clarity needs short sentences)", () => {
     }
   });
 
+  it("questions are bare scenarios: the page asks which fallacy it is", () => {
+    for (const q of enhancedQuestions) {
+      expect(q.question, q.id).not.toMatch(/\.\.\.$|an example of|what fallacy|\*/i);
+    }
+  });
+
   it("every valid version is at most 55 words", () => {
     for (const [name, version] of validByFallacy) {
       expect(
@@ -208,49 +214,26 @@ describe("copy: Feynman brevity (clarity needs short sentences)", () => {
   });
 });
 
-describe("copy: ASCII flow diagrams match their fallacy's structure", () => {
-  const diagrams = enhancedFallacies.map(f => ({
-    name: f.name,
-    diagram: f.structureDiagram,
-  }));
-
-  it("every fallacy has a diagram", () => {
-    for (const { name, diagram } of diagrams) {
-      expect(diagram, `${name} has no diagram`).toBeTruthy();
+describe("copy: patterns match their fallacy's structure", () => {
+  it("every fallacy has three distinct steps, short enough for a phone", () => {
+    for (const { name, pattern } of enhancedFallacies) {
+      expect(new Set(pattern).size, `${name} pattern steps`).toBe(3);
+      for (const step of pattern) {
+        expect(step.trim(), `${name} has an empty step`).toBeTruthy();
+        expect(step.length, `${name}: "${step}"`).toBeLessThanOrEqual(40);
+      }
     }
   });
 
-  it("no two fallacies share a diagram (a shared diagram is the generic placeholder)", () => {
-    const byDiagram = new Map<string, string[]>();
-    for (const { name, diagram } of diagrams) {
-      byDiagram.set(diagram, [...(byDiagram.get(diagram) ?? []), name]);
-    }
-    const shared = [...byDiagram.entries()].filter(([, names]) => names.length > 1);
-    expect(
-      shared.map(([, names]) => names.join(" + ")),
-      "these fallacies share one diagram - write each a specific pattern"
-    ).toEqual([]);
+  it("no two fallacies share a pattern", () => {
+    const patterns = enhancedFallacies.map(f => f.pattern.join("|"));
+    expect(new Set(patterns).size).toBe(enhancedFallacies.length);
   });
 
-  it("each diagram is a 3-step flow (3 boxes, 2 arrows) in the house style", () => {
-    for (const { name, diagram } of diagrams) {
-      expect(
-        (diagram.match(/┌/g) ?? []).length,
-        `${name} diagram box count`
-      ).toBe(3);
-      expect(
-        (diagram.match(/▼/g) ?? []).length,
-        `${name} diagram arrow count`
-      ).toBe(2);
-      expect(diagram.trimStart()).toMatch(/^┌/);
-    }
-  });
-
-  it("every diagram line fits a 390px mobile screen (max 30 chars)", () => {
-    for (const { name, diagram } of diagrams) {
-      const widest = Math.max(...diagram.split("\n").map(l => l.length));
-      expect(widest, `${name} diagram widest line is ${widest} chars`).toBeLessThanOrEqual(30);
-    }
+  it("no step is pasted from another fallacy's opening (the No True Scotsman bug)", () => {
+    const scotsman = enhancedFallacies.find(f => f.name === "No True Scotsman")!;
+    const tradition = enhancedFallacies.find(f => f.name === "Appeal to Tradition")!;
+    expect(scotsman.pattern[0]).not.toBe(tradition.pattern[0]);
   });
 });
 
@@ -278,9 +261,21 @@ describe("copy: voice lint (no machine-textured or puffed-up language)", () => {
     expect(offenders, "banned phrases found").toEqual([]);
   });
 
-  it("no em-dashes anywhere in data copy (colons and periods do that job)", () => {
-    const offenders = dataCopy.filter(({ text }) => text.includes("—"));
-    expect(offenders.map(o => o.where)).toEqual([]);
+  it("no em- or en-dashes in quiz data, page source, or static pages", () => {
+    const DASH = /[\u2013\u2014]|&[mn]dash;|&#821[12];|\\u201[34]/;
+    const sources = import.meta.glob(
+      ["/src/**/*.{ts,tsx}", "!/src/test/**", "/index.html", "/public/*.html", "/vite.config.ts", "/README.md"],
+      { query: "?raw", import: "default", eager: true }
+    ) as Record<string, string>;
+    expect(Object.keys(sources)).toEqual(
+      expect.arrayContaining(["/index.html", "/public/404.html", "/README.md", "/src/components/Home.tsx"])
+    );
+
+    const offenders = [
+      ...dataCopy.filter(({ text }) => DASH.test(text)).map(o => o.where),
+      ...Object.keys(sources).filter(path => DASH.test(sources[path])),
+    ];
+    expect(offenders).toEqual([]);
   });
 
   it("no ellipsis artifacts in explanations or valid versions (dialogue in questions is exempt)", () => {
@@ -311,22 +306,22 @@ describe("copy: humor gate (dry, teen-appropriate, never in definitions)", () =>
     }
   });
 
-  it("zingers avoid banned phrases and em-dashes like all other copy", () => {
+  it("zingers avoid banned phrases and dashes like all other copy", () => {
     for (const f of enhancedFallacies) {
       const lower = f.zinger!.toLowerCase();
       for (const phrase of BANNED_PHRASES) {
         expect(lower.includes(phrase), `${f.name} zinger uses "${phrase}"`).toBe(false);
       }
-      expect(f.zinger!.includes("\u2014"), `${f.name} zinger uses an em-dash`).toBe(false);
+      expect(/[\u2013\u2014]/.test(f.zinger!), `${f.name} zinger uses a dash`).toBe(false);
     }
   });
 
-  it("definitions and diagrams stay plain: no exclamation marks, no emoji", () => {
+  it("definitions and patterns stay plain: no exclamation marks, no emoji", () => {
     // jokes live in examples and zingers; teaching text must stay precise
     for (const f of enhancedFallacies) {
       expect(f.description.includes("!"), `${f.name} description shouts`).toBe(false);
       expect(EMOJI.test(f.description), `${f.name} description has emoji`).toBe(false);
-      expect(EMOJI.test(f.structureDiagram), `${f.name} diagram has emoji`).toBe(false);
+      expect(EMOJI.test(f.pattern.join(" ")), `${f.name} pattern has emoji`).toBe(false);
     }
   });
 });

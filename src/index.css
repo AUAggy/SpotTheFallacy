@@ -2,100 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   /* Light skin: warm parchment page, green-charcoal ink, burnt-rust accent.
-     (#f5f3ed page, #222923 ink, #9c4a04 rust, #526052 sage, #e4e0d6 border). */
+     (#f5f3ed page, #222923 ink, #9c4a04 rust, #526052 sage, #d3cdbf border). */
   :root {
     --background: 45 29% 95%;
     --foreground: 128 9% 15%;
 
-    --card: 45 35% 97%;
-    --card-foreground: 128 9% 15%;
-
-    --popover: 45 35% 97%;
-    --popover-foreground: 128 9% 15%;
+    --card: 45 60% 99%;
 
     --primary: 28 95% 31%;
     --primary-foreground: 45 29% 95%;
 
     --secondary: 45 22% 91%;
-    --secondary-foreground: 128 9% 15%;
 
-    --muted: 45 22% 91%;
     --muted-foreground: 120 8% 35%;
 
     --accent: 45 26% 89%;
-    --accent-foreground: 128 9% 15%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 70% 38%;
+    --success: 150 60% 23%;
 
-    --border: 43 21% 87%;
-    --input: 43 21% 87%;
+    --border: 43 18% 79%;
     --ring: 28 95% 31%;
-
-    --radius: 0.25rem;
-
-    --sidebar-background: 45 26% 93%;
-
-    --sidebar-foreground: 128 8% 25%;
-
-    --sidebar-primary: 28 95% 31%;
-
-    --sidebar-primary-foreground: 45 29% 95%;
-
-    --sidebar-accent: 45 24% 89%;
-
-    --sidebar-accent-foreground: 128 9% 15%;
-
-    --sidebar-border: 43 20% 85%;
-
-    --sidebar-ring: 28 95% 31%;
   }
 
   /* Dark skin: midnight navy page (visibly blue, lifted off pure black),
      soft blue-white ink, sky-blue accent.
-     (#0e1525 page, #e6edf7 ink, #7dd3fc sky, #a9bad0 muted, #24324d border). */
+     (#0e1525 page, #e6edf7 ink, #7dd3fc sky, #a9bad0 muted, #344560 border). */
   .dark {
     --background: 222 45% 10%;
     --foreground: 215 55% 94%;
 
-    --card: 220 42% 13%;
-    --card-foreground: 215 55% 94%;
-
-    --popover: 220 42% 13%;
-    --popover-foreground: 215 55% 94%;
+    --card: 220 40% 15%;
 
     --primary: 199 95% 74%;
     --primary-foreground: 222 45% 10%;
 
     --secondary: 219 36% 17%;
-    --secondary-foreground: 215 55% 94%;
 
-    --muted: 219 36% 17%;
     --muted-foreground: 211 28% 74%;
 
     --accent: 218 40% 20%;
-    --accent-foreground: 215 55% 94%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 90% 78%;
+    --success: 150 50% 68%;
 
-    --border: 220 36% 22%;
-    --input: 220 36% 22%;
+    --border: 219 30% 29%;
     --ring: 199 95% 74%;
-    --sidebar-background: 220 40% 11%;
-    --sidebar-foreground: 215 45% 90%;
-    --sidebar-primary: 199 95% 74%;
-    --sidebar-primary-foreground: 222 45% 10%;
-    --sidebar-accent: 218 40% 20%;
-    --sidebar-accent-foreground: 215 55% 94%;
-    --sidebar-border: 220 36% 22%;
-    --sidebar-ring: 199 95% 74%;
   }
 }
 
@@ -104,14 +58,52 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
     @apply bg-background text-foreground;
   }
 
-  /* Technical editorial signature: monospace display type with tight
-     tracking; system sans stays for body copy. */
-  h1, h2, h3, h4 {
-    font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
-    letter-spacing: -0.01em;
+  /* Monospace for headings, labels and numbers; serif for the arguments
+     themselves; system sans for everything else. */
+  h1, h2, h3 {
+    @apply font-mono;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Every section of a page sits on one of these. */
+  .card {
+    @apply rounded-lg border bg-card p-5 shadow-sm sm:p-6;
+  }
+
+  .section-title {
+    @apply mb-4 text-xl font-bold;
+  }
+
+  .label {
+    @apply mb-3 font-mono text-sm font-semibold text-primary;
+  }
+
+  .link {
+    @apply underline underline-offset-4 hover:text-primary;
   }
 }

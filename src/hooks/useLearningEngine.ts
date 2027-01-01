@@ -28,6 +28,18 @@ function mulberry32(seed: number) {
   };
 }
 
+/**
+ * FNV-1a. Order matters: the previous seed added up the characters, so
+ * 01-01 and 01-10 dealt the same "daily" set.
+ */
+export function hashSeed(text: string): number {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
+  }
+  return hash >>> 0;
+}
+
 function shuffleQuestions<T>(array: T[], rng: () => number): T[] {
   const shuffled = [...array];
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -97,8 +109,7 @@ export function useLearningEngine() {
 
     // Daily challenge: deterministic set, same for everyone on that date
     if (options?.seed) {
-      const seedNum = Array.from(options.seed).reduce((a, c) => a + c.charCodeAt(0) * 31, 7);
-      const rng = mulberry32(seedNum);
+      const rng = mulberry32(hashSeed(options.seed));
       const shuffled = shuffleQuestions([...pool], rng);
       return shuffled.slice(0, Math.min(count, shuffled.length));
     }
@@ -244,7 +255,9 @@ export function useLearningEngine() {
       totalCorrect,
       totalAnswered,
       totalQuestions: session.questions.length,
-      accuracy: totalAnswered > 0 ? (totalCorrect / totalAnswered) * 100 : 0,
+      // First tries only: outside one-shot modes every question ends correct,
+      // so counting eventual answers would always report 100%.
+      accuracy: totalAnswered > 0 ? (correctFirstTry / totalAnswered) * 100 : 0,
       duration: Date.now() - session.startTime,
     };
   }, [session]);

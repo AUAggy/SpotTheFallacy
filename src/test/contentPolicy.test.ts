@@ -3,6 +3,7 @@ import fallaciesData from "@/data/fallacies.json";
 import questionsData from "@/data/quiz-questions.json";
 import {
   HYPONYM_OF,
+  confusionNotes,
   enhanceQuestions,
   enhancedFallacies,
   enhancedQuestions,
@@ -173,20 +174,12 @@ describe("content policy: generator determinism (T5)", () => {
 });
 
 describe("content policy: distinguisher note coverage (T6)", () => {
-  it("every served confusion-pair distractor gets a note, not boilerplate", () => {
-    const byName = new Map(enhancedFallacies.map(f => [f.name, f]));
-    const missing: string[] = [];
-    for (const q of enhancedQuestions) {
-      const confused = byName.get(q.correct_answer)?.confusedWith ?? [];
-      for (const opt of q.options) {
-        if (opt === q.correct_answer || !confused.includes(opt)) continue;
-        const exp = q.optionExplanations[opt];
-        const boilerplate = `${opt} works differently:`;
-        if (!exp || exp.startsWith(boilerplate)) {
-          missing.push(`${q.id}: ${opt} explanation is boilerplate`);
-        }
-      }
-    }
+  it("every wrong option gets a written note, never boilerplate", () => {
+    const missing = enhancedQuestions.flatMap(q =>
+      q.options
+        .filter(opt => opt !== q.correct_answer && !confusionNotes[q.correct_answer]?.[opt])
+        .map(opt => `${q.id}: ${opt}`)
+    );
     expect(missing).toEqual([]);
   });
 });

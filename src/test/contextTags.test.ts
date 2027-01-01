@@ -39,15 +39,10 @@ describe("context tags", () => {
     }
   });
 
-  it("does not tag School just because a question says 'example'", () => {
-    const exampleOnly = enhancedQuestions.filter((q) => {
-      const text = q.question.toLowerCase();
-      return /\bexamples?\b/.test(text) && !CONTEXT_PATTERNS.School.test(text);
-    });
-
-    expect(exampleOnly.length).toBeGreaterThan(0);
-    for (const q of exampleOnly) {
-      expect(q.contexts, q.question).not.toContain("School");
+  it("tags School only when a whole school word is present", () => {
+    // 'exam' inside 'example' and 'class' inside 'classic' must not count.
+    for (const q of enhancedQuestions.filter(q => q.contexts.includes("School"))) {
+      expect(CONTEXT_PATTERNS.School.test(q.question.toLowerCase()), q.question).toBe(true);
     }
   });
 

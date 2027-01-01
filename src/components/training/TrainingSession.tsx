@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { Progress } from "@/components/ui/progress";
+import { useState, useEffect, useCallback, useMemo } from "react";
+import { ProgressBar } from "@/components/ProgressBar";
 import { Button } from "@/components/ui/button";
 import {
   LearningMode,
@@ -14,8 +14,7 @@ import { QuestionCard } from "@/components/training/QuestionCard";
 import { FeedbackPanel } from "@/components/training/FeedbackPanel";
 import { FeynmanChallenge } from "@/components/training/FeynmanChallenge";
 import { SessionSummary } from "@/components/training/SessionSummary";
-import { ConfettiBurst } from "@/components/training/ConfettiBurst";
-import { ArrowLeft, X } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 interface TrainingSessionProps {
   mode: LearningMode;
@@ -35,6 +34,14 @@ interface TrainingSessionProps {
  */
 type Phase = "question" | "feedback" | "feynman" | "summary";
 
+const MODE_TITLES: Record<LearningMode, string> = {
+  training: "Practice",
+  category: "Practice by type",
+  context: "Practice by setting",
+  challenge: "Challenge",
+  daily: "Today's 5",
+};
+
 interface AnswerInfo {
   isCorrect: boolean;
   attempts: number;
@@ -53,7 +60,6 @@ export function TrainingSession({
   const {
     session,
     currentQuestion,
-    currentAttempts,
     startSession,
     submitAnswer,
     nextQuestion,
@@ -72,40 +78,21 @@ export function TrainingSession({
     getMasteredFallacies,
     recordDailyResult,
   } = useProgress();
-  const totalFallacies = enhancedFallacies.length;
 
   const [phase, setPhase] = useState<Phase>("question");
   const [lastAnswer, setLastAnswer] = useState<AnswerInfo | null>(null);
   const [questionForFeynman, setQuestionForFeynman] = useState(currentQuestion);
-  const [burst, setBurst] = useState(0);
-  const celebratedRef = useRef<string | null>(null);
 
   // One definition of "this session's options", shared by the init effect and
   // Restart, so a restart cannot silently change the pool, the length, or the
-  // daily seed.
-  const today = new Date().toISOString().slice(0, 10);
+  // daily seed. The date is fixed when the session opens: reading it on every
+  // render restarted the session when midnight UTC passed.
+  const [today] = useState(() => new Date().toISOString().slice(0, 10));
   const sessionOptions = useMemo(() => ({
     count: questionCount,
     fallacies: fallacyFilter,
     seed: mode === "daily" ? today : undefined,
   }), [questionCount, fallacyFilter, mode, today]);
-
-  // celebrate a fresh mastery crossing exactly once
-  useEffect(() => {
-    const up = progress.lastMasteryUp;
-    if (up && up !== celebratedRef.current) {
-      celebratedRef.current = up;
-      setBurst(b => b + 1);
-    }
-    if (!up) celebratedRef.current = null;
-  }, [progress.lastMasteryUp]);
-
-  // celebrate strong sessions once, when the summary appears
-  useEffect(() => {
-    if (phase === "summary" && sessionStats && sessionStats.accuracy >= 80) {
-      setBurst(b => b + 1);
-    }
-  }, [phase, sessionStats]);
 
   // Initialize session
   useEffect(() => {
@@ -197,13 +184,7 @@ export function TrainingSession({
     }
   }, [isSessionComplete, sessionStats, mode, getMasteredFallacies, recordSession, recordDailyResult, nextQuestion, today]);
 
-  const handleFeynmanComplete = useCallback(() => {
-    setPhase("feedback");
-  }, []);
-
-  const handleFeynmanSkip = useCallback(() => {
-    setPhase("feedback");
-  }, []);
+  const handleFeynmanDone = useCallback(() => setPhase("feedback"), []);
 
   const handleExit = useCallback(() => {
     endSession();
@@ -222,7 +203,7 @@ export function TrainingSession({
     if (!session || phase !== "summary") return null;
     const wrong = new Map<string, number>();
     for (const a of session.answers) {
-      if (a.isCorrect) continue;
+      if (a.isCorrect && a.attempts === 1) continue;
       const q = session.questions.find(x => x.id === a.questionId);
       if (q) wrong.set(q.fallacy_name, (wrong.get(q.fallacy_name) ?? 0) + 1);
     }
@@ -240,70 +221,47 @@ export function TrainingSession({
 
   const progressInfo = getProgressInSession();
 
-  if (phase === "summary" && sessionStats) {
-    return (
-      <div className="min-h-screen flex items-center justify-center p-4">
-        <SessionSummary
-          stats={sessionStats}
-          mode={mode}
-          onRestart={handleRestart}
-          onHome={handleExit}
-          allowRestart={mode !== "daily"}
-          streak={progress.streak.current}
-          masteredCount={getMasteredFallacies().length}
-          totalFallacies={totalFallacies}
-          personalBest={personalBest !== undefined ? Math.max(personalBest, sessionStats?.totalCorrect ?? 0) : undefined}
-          takeaway={takeaway}
-        />
-      </div>
-    );
-  }
-
-  if (!session || !currentQuestion) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
-      </div>
-    );
-  }
+  if (!session || !currentQuestion) return null;
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <ConfettiBurst trigger={burst} />
-      {/* Header */}
-      <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-10">
-        <div className="container flex items-center justify-between h-14 px-4">
-          <Button variant="ghost" size="sm" onClick={handleExit} className="uppercase tracking-widest text-xs">
-            <ArrowLeft className="h-4 w-4 mr-2" />
+    <div className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-10 border-b bg-card">
+        <div className="mx-auto flex h-14 max-w-3xl items-center gap-4 px-4">
+          <Button variant="ghost" onClick={handleExit} className="-ml-3 px-3">
+            <ArrowLeft aria-hidden className="h-4 w-4" />
             Exit
           </Button>
-
-          <div className="flex items-center gap-4">
-            <span className="text-sm text-muted-foreground font-mono">
-              {progressInfo.current} / {progressInfo.total}
-            </span>
-            <div className="w-32 md:w-48">
-              <Progress
+          {phase !== "summary" && (
+            <>
+              <ProgressBar
+                className="flex-1"
+                label="Session progress"
                 value={(progressInfo.current / progressInfo.total) * 100}
-                className="h-2"
               />
-            </div>
-          </div>
-
-          <Button variant="ghost" size="icon" onClick={handleExit}>
-            <X className="h-4 w-4" />
-          </Button>
+              <span data-testid="counter" className="font-mono text-sm text-muted-foreground">
+                {progressInfo.current} / {progressInfo.total}
+              </span>
+            </>
+          )}
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1 flex items-center justify-center p-4 md:p-8">
-        {phase === "feynman" && questionForFeynman ? (
-          <FeynmanChallenge
-            question={questionForFeynman}
-            onComplete={handleFeynmanComplete}
-            onSkip={handleFeynmanSkip}
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 md:py-10">
+        <h1 className="sr-only">{MODE_TITLES[mode]}</h1>
+        {phase === "summary" && sessionStats ? (
+          <SessionSummary
+            stats={sessionStats}
+            mode={mode}
+            onRestart={handleRestart}
+            onHome={handleExit}
+            streak={progress.streak.current}
+            masteredCount={getMasteredFallacies().length}
+            totalFallacies={enhancedFallacies.length}
+            personalBest={personalBest}
+            takeaway={takeaway}
           />
+        ) : phase === "feynman" && questionForFeynman ? (
+          <FeynmanChallenge question={questionForFeynman} onDone={handleFeynmanDone} />
         ) : phase === "feedback" ? (
           <FeedbackPanel
             question={currentQuestion}
@@ -319,9 +277,6 @@ export function TrainingSession({
             key={currentQuestion.id}
             question={currentQuestion}
             onAnswer={handleAnswer}
-            attempts={currentAttempts}
-            mode={mode}
-            oneShot={session.oneShot ?? false}
             timer={session.timer}
           />
         )}

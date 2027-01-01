@@ -1,17 +1,12 @@
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { Separator } from "@/components/ui/separator";
-import { useState } from "react";
-import { Trophy, Target, Clock, RotateCcw, Home, TrendingUp, Zap, Share2, Compass } from "lucide-react";
 import { LearningMode } from "@/data/types";
+import { guideUrl } from "@/lib/slug";
 
 interface SessionSummaryProps {
   stats: {
     correctFirstTry: number;
     correctAfterRetry: number;
-    totalCorrect: number;
-    totalAnswered: number;
     totalQuestions: number;
     accuracy: number;
     duration: number;
@@ -19,192 +14,88 @@ interface SessionSummaryProps {
   mode: LearningMode;
   onRestart: () => void;
   onHome: () => void;
-  /** false for modes that are locked after one play (daily challenge) */
-  allowRestart?: boolean;
   streak: number;
   masteredCount: number;
   totalFallacies: number;
-  /** best score across previous challenge sessions */
+  /** best score across challenge sessions, this one included */
   personalBest?: number;
   /** fallacy missed most often in this session */
   takeaway?: string | null;
 }
 
-export function SessionSummary({ 
-  stats, 
-  mode, 
-  onRestart, 
-  onHome,
-  allowRestart = true,
-  streak,
-  masteredCount,
-  totalFallacies,
-  personalBest,
-  takeaway
-}: SessionSummaryProps) {
-  const [copied, setCopied] = useState(false);
+function verdict(accuracy: number): string {
+  if (accuracy >= 90) return "Very little gets past you.";
+  if (accuracy >= 70) return "Sharp eye.";
+  if (accuracy >= 50) return "Good start. Some got through.";
+  return "Tough set. Now you know what to look for.";
+}
 
-  const handleShare = () => {
-    const line = `I scored ${stats.totalCorrect}/${stats.totalQuestions} on Spot The Fallacy` +
-      (streak > 0 ? ` \u{1F525} ${streak}-day streak` : "");
-    const done = () => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    };
-    const fallbackCopy = () => {
-      const ta = document.createElement("textarea");
-      ta.value = line;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        done();
-      } finally {
-        ta.remove();
-      }
-    };
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(line).then(done).catch(fallbackCopy);
-    } else {
-      fallbackCopy();
+function formatDuration(ms: number): string {
+  const seconds = Math.floor(ms / 1000);
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+export function SessionSummary({
+  stats, mode, onRestart, onHome, streak, masteredCount, totalFallacies, personalBest, takeaway,
+}: SessionSummaryProps) {
+  const [shared, setShared] = useState("");
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const score = `${stats.correctFirstTry}/${stats.totalQuestions}`;
+  const oneShot = mode === "daily" || mode === "challenge";
+  const result = `I spotted ${score} fallacies${oneShot ? "" : " on the first try"}. Your turn: https://spotthefallacy.com`;
+
+  useEffect(() => headingRef.current?.focus(), []);
+
+  const share = async () => {
+    try {
+      await navigator.clipboard.writeText(result);
+      setShared("Copied.");
+    } catch {
+      // Clipboard blocked: show the text so it can be copied by hand.
+      setShared(result);
     }
   };
-  const formatDuration = (ms: number) => {
-    const minutes = Math.floor(ms / 60000);
-    const seconds = Math.floor((ms % 60000) / 1000);
-    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
-  };
 
-  const getPerformanceMessage = () => {
-    const percentage = stats.accuracy;
-    if (percentage >= 90) return { message: "Outstanding! 🏆", emoji: "🎉" };
-    if (percentage >= 70) return { message: "Great work! 👏", emoji: "💪" };
-    if (percentage >= 50) return { message: "Good effort! 📚", emoji: "🌟" };
-    return { message: "Keep practicing! 💪", emoji: "📖" };
-  };
-
-  const performance = getPerformanceMessage();
+  const rows: [string, string][] = [
+    ["Time", formatDuration(stats.duration)],
+    ["Mastered so far", `${masteredCount} of ${totalFallacies}`],
+    ["Streak", `${streak} ${streak === 1 ? "day" : "days"}`],
+  ];
+  if (stats.correctAfterRetry > 0) rows.unshift(["Right after a retry", String(stats.correctAfterRetry)]);
+  if (mode === "challenge" && personalBest !== undefined) rows.push(["Personal best", String(personalBest)]);
 
   return (
-    <Card className="w-full max-w-2xl mx-auto">
-      <CardHeader className="text-center">
-        <div className="mx-auto mb-4 text-6xl">{performance.emoji}</div>
-        <CardTitle className="text-2xl">{performance.message}</CardTitle>
-        <CardDescription>
-          {mode === "challenge"
-            ? "Challenge Mode"
-            : mode === "daily"
-              ? "Daily Challenge"
-              : "Training Session"} Complete
-        </CardDescription>
-      </CardHeader>
-      
-      <CardContent className="space-y-6">
-        {/* Main Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="text-center p-4 bg-muted rounded-lg">
-            <Target className="h-6 w-6 mx-auto mb-2 text-primary" />
-            <div className="text-2xl font-bold">{stats.totalCorrect}/{stats.totalQuestions}</div>
-            <div className="text-xs text-muted-foreground">Correct</div>
+    <section data-testid="summary" className="w-full space-y-3 sm:space-y-4">
+      <header className="card border-t-4 border-t-primary sm:p-8">
+        <p className="font-mono text-5xl font-bold text-primary">{score}</p>
+        <p className="mt-1 text-muted-foreground">{oneShot ? "right" : "right on the first try"}</p>
+        <h2 ref={headingRef} tabIndex={-1} className="mt-4 scroll-mt-20 text-2xl font-bold outline-none">
+          {verdict(stats.accuracy)}
+        </h2>
+      </header>
+
+      <dl className="card divide-y py-2 sm:py-3">
+        {rows.map(([term, value]) => (
+          <div key={term} className="flex justify-between gap-4 py-2">
+            <dt className="text-muted-foreground">{term}</dt>
+            <dd className="font-mono">{value}</dd>
           </div>
-          
-          <div className="text-center p-4 bg-muted rounded-lg">
-            <Zap className="h-6 w-6 mx-auto mb-2 text-yellow-500" />
-            <div className="text-2xl font-bold">{stats.correctFirstTry}</div>
-            <div className="text-xs text-muted-foreground">First Try</div>
-          </div>
-          
-          <div className="text-center p-4 bg-muted rounded-lg">
-            <Clock className="h-6 w-6 mx-auto mb-2 text-blue-500" />
-            <div className="text-2xl font-bold">{formatDuration(stats.duration)}</div>
-            <div className="text-xs text-muted-foreground">Duration</div>
-          </div>
-          
-          <div className="text-center p-4 bg-muted rounded-lg">
-            <Trophy className="h-6 w-6 mx-auto mb-2 text-amber-500" />
-            <div className="text-2xl font-bold">{Math.round(stats.accuracy)}%</div>
-            <div className="text-xs text-muted-foreground">Accuracy</div>
-          </div>
-        </div>
+        ))}
+      </dl>
 
-        <Separator />
+      {takeaway && (
+        <p className="card">
+          Focus next: <a className="link font-medium" href={guideUrl(takeaway)}>{takeaway}</a>
+        </p>
+      )}
+      {mode === "daily" && <p className="card text-muted-foreground">That was today's set. The next one arrives at midnight UTC.</p>}
 
-        {/* Accuracy Progress */}
-        <div className="space-y-2">
-          <div className="flex justify-between text-sm">
-            <span>Session Accuracy</span>
-            <span className="font-medium">{Math.round(stats.accuracy)}%</span>
-          </div>
-          <Progress value={stats.accuracy} className="h-3" />
-        </div>
-
-        {/* Current Status */}
-        <div className="grid grid-cols-2 gap-4 text-center">
-          <div className="p-3 bg-primary/10 rounded-lg">
-            <TrendingUp className="h-5 w-5 mx-auto mb-1 text-primary" />
-            <div className="font-medium">{masteredCount}/{totalFallacies}</div>
-            <div className="text-xs text-muted-foreground">Fallacies Mastered</div>
-          </div>
-          <div className="p-3 bg-amber-500/10 rounded-lg">
-            <Trophy className="h-5 w-5 mx-auto mb-1 text-amber-500" />
-            <div className="font-medium">{streak} {streak === 1 ? "day" : "days"}</div>
-            <div className="text-xs text-muted-foreground">Current Streak</div>
-          </div>
-        </div>
-
-        {/* Personal best (challenge mode) */}
-        {mode === "challenge" && personalBest !== undefined && (
-          <p className="text-center text-sm text-muted-foreground">
-            Personal best: {personalBest}/{stats.totalQuestions}
-          </p>
-        )}
-
-        {/* Focus next */}
-        {takeaway && (
-          <p className="text-center text-sm text-muted-foreground">
-            <Compass className="inline h-4 w-4 mr-1 -mt-0.5" />
-            Focus next: <span className="font-medium text-foreground">{takeaway}</span>
-          </p>
-        )}
-
-        <Button
-          variant="outline"
-          className="w-full"
-          onClick={handleShare}
-        >
-          <Share2 className="h-4 w-4 mr-2" />
-          {copied ? "Copied!" : "Copy result to share"}
-        </Button>
-
-        {/* Breakdown */}
-        {stats.correctAfterRetry > 0 && (
-          <div className="text-sm text-muted-foreground text-center">
-            {stats.correctFirstTry} correct on first try, {stats.correctAfterRetry} after retrying
-          </div>
-        )}
-
-        <Separator />
-
-        {!allowRestart && (
-          <p className="text-center text-sm text-muted-foreground">
-            That was today's set. A new one arrives tomorrow.
-          </p>
-        )}
-
-        {/* Actions */}
-        <div className="flex flex-col sm:flex-row gap-3">
-          {allowRestart && (
-            <Button onClick={onRestart} className="flex-1">
-              <RotateCcw className="mr-2 h-4 w-4" />
-              Train Again
-            </Button>
-          )}
-          <Button onClick={onHome} variant="outline" className="flex-1">
-            <Home className="mr-2 h-4 w-4" />
-            Back to Menu
-          </Button>
-        </div>
-      </CardContent>
-    </Card>
+      <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+        {mode !== "daily" && <Button onClick={onRestart} className="sm:flex-1">Go again</Button>}
+        <Button variant="outline" onClick={share} className="sm:flex-1">Copy result</Button>
+        <Button variant="outline" onClick={onHome} className="sm:flex-1">Done</Button>
+      </div>
+      <p role="status" className="break-words text-sm text-muted-foreground">{shared}</p>
+    </section>
   );
 }

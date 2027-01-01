@@ -1,7 +1,28 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import { VitePWA } from "vite-plugin-pwa";
 import path from "path";
+import { guideFiles } from "./src/guide/renderGuide";
+
+/** Writes the static field guide into the build, and serves it in dev. */
+function fieldGuide(): Plugin {
+  return {
+    name: "field-guide",
+    generateBundle() {
+      for (const [fileName, source] of Object.entries(guideFiles())) {
+        this.emitFile({ type: "asset", fileName, source });
+      }
+    },
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const html = guideFiles()[`${(req.url ?? "").split("?")[0].slice(1)}index.html`];
+        if (!html) return next();
+        res.setHeader("Content-Type", "text/html; charset=utf-8");
+        res.end(html);
+      });
+    },
+  };
+}
 
 // https://vitejs.dev/config/
 export default defineConfig(() => ({
@@ -14,6 +35,7 @@ export default defineConfig(() => ({
   },
   plugins: [
     react(),
+    fieldGuide(),
     // Generates dist/manifest.webmanifest, dist/sw.js and the registration
     // script at build time. Icons and splash screens are produced by
     // scripts/generate-pwa-assets.py; regenerate them if the logo changes.
@@ -29,7 +51,7 @@ export default defineConfig(() => ({
         name: "Spot The Fallacy",
         short_name: "Spot Fallacy",
         description:
-          "Practice spotting logical fallacies with 40+ fallacies and 120+ short real-world questions. Instant explanations, a daily 5-question challenge, and progress that stays on your device.",
+          "Read a short argument and name what is wrong with it. 43 logical fallacies, 129 questions, and an explanation for every answer. Free, and your progress stays on your device.",
         start_url: "/",
         scope: "/",
         display: "standalone",
@@ -51,8 +73,10 @@ export default defineConfig(() => ({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,webmanifest}"],
-        // Single-page app: serve the shell for any deep link while offline.
+        // The app works offline; the field guide and the 404 page stay online.
+        globIgnores: ["fallacies/**", "404.html", "guide.css"],
         navigateFallback: "/index.html",
+        navigateFallbackAllowlist: [/^\/(\?.*)?$/],
         cleanupOutdatedCaches: true,
       },
     }),

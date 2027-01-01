@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { FeedbackPanel } from "@/components/training/FeedbackPanel";
 import { enhancedQuestions } from "@/data/enhancedData";
 
@@ -20,9 +20,9 @@ describe("FeedbackPanel", () => {
       />
     );
 
-    expect(screen.getByText(/Excellent! First try!/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Not quite!/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Time's up!/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Right, first try/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Not quite/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Time's up/i)).not.toBeInTheDocument();
   });
 
   it("shows the retry state for a correct answer after multiple attempts", () => {
@@ -36,8 +36,8 @@ describe("FeedbackPanel", () => {
       />
     );
 
-    expect(screen.getByText(/Got it in 3 tries!/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Excellent! First try!/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Right, in 3 tries/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Right, first try/i)).not.toBeInTheDocument();
   });
 
   // Regression test: in challenge mode a wrong answer also has attempts === 1,
@@ -53,16 +53,16 @@ describe("FeedbackPanel", () => {
       />
     );
 
-    expect(screen.getByText(/Not quite!/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Excellent! First try!/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Got it in/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Not quite/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Right, first try/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/tries/i)).not.toBeInTheDocument();
 
     // It must state the correct fallacy, not celebrate.
-    expect(screen.getByText(/The correct answer is/i)).toBeInTheDocument();
+    expect(screen.getByText(question.correct_answer)).toBeInTheDocument();
 
     // It must show what the user picked.
-    expect(screen.getByText(/You selected:/i)).toBeInTheDocument();
-    expect(screen.getByText(`"${wrongOption}"`)).toBeInTheDocument();
+    expect(screen.getByText(/You picked/i)).toBeInTheDocument();
+    expect(screen.getByText(`You picked ${wrongOption}`)).toBeInTheDocument();
   });
 
   it("shows the time's-up state when the timer expires", () => {
@@ -77,9 +77,9 @@ describe("FeedbackPanel", () => {
       />
     );
 
-    expect(screen.getByText(/Time's up!/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Excellent! First try!/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/You selected:/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Time's up/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Right, first try/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/You picked/i)).not.toBeInTheDocument();
   });
 
   it("never shows success styling for a wrong answer", () => {
@@ -93,16 +93,15 @@ describe("FeedbackPanel", () => {
       />
     );
 
-    const card = container.querySelector("[data-slot=card], .border-2") as HTMLElement;
-    expect(card.className).toContain("border-red-500");
-    expect(card.className).not.toContain("border-green-500");
+    expect(container.querySelector("article")).toHaveAttribute("data-outcome", "wrong");
+    const heading = screen.getByText(/Not quite/i);
+    expect(heading).toHaveClass("text-destructive");
+    expect(heading).not.toHaveClass("text-success");
+    expect(heading).toHaveFocus();
+  });
 
-    const heading = screen.getByText(/Not quite!/i);
-    expect(heading.className).toContain("text-red-700");
-    expect(heading.className).not.toContain("text-green-700");
-
-    // Sanity: exactly one of the state headers is rendered.
-    const cardText = within(card);
-    expect(cardText.getByText(/Not quite!/i)).toBeInTheDocument();
+  it("keeps the scenario on screen", () => {
+    render(<FeedbackPanel question={question} attempts={1} isCorrect={true} onContinue={() => {}} />);
+    expect(screen.getByText(question.question)).toBeInTheDocument();
   });
 });
